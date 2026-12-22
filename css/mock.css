@@ -1,0 +1,27 @@
+/* Carimbo vermelho "MOCK": conteúdo provisório ou inventado. Contorno com os mesmos tracinhos da seta "Role a página" */
+.carimbo-mock{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:4px 11px 3px;font:700 12px/1.2 ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.16em;color:#D93025;background:rgba(255,255,255,.9);border-radius:6px;transform:rotate(-6deg);white-space:nowrap;pointer-events:none;user-select:none}
+.carimbo-borda{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.carimbo-borda rect{fill:none;stroke:#D93025;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:5 6}
+.carimbo-mock.canto{position:absolute;right:10px;top:10px;z-index:2}
+.carimbo-mock.mini{position:absolute;left:50%;top:-11px;transform:translateX(-50%) rotate(-6deg);font-size:8.5px;padding:2px 5px 1px;letter-spacing:.1em;z-index:2}
+.carimbo-mock.capa{margin-top:12px;align-self:center}
+
+/* Galeria / carrossel (05/11) */
+.gal{position:relative;border-radius:16px;overflow:hidden;background:#E8E5DE;margin:0 0 14px}
+.gal-trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.gal-trilho::-webkit-scrollbar{display:none}
+.gal-trilho:focus-visible{outline:3px solid rgba(0,163,224,.6);outline-offset:-3px}
+.gal-slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:16/9;position:relative;display:flex;align-items:center;justify-content:center;background:#E8E5DE}
+.gal-slide>img{width:100%;height:100%;object-fit:contain;display:block}
+.gal-slide iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gal-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border:0;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;display:grid;place-items:center;cursor:pointer}
+.gal-play svg{width:30px;height:30px;fill:currentColor}
+.gal-seta{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#12384A;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.gal-seta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.gal-ant{left:10px}.gal-prox{right:10px}
+.gal-pontos{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.gal-ponto{pointer-events:auto;width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.25);cursor:pointer}
+.gal-ponto.on{background:#00A3E0;box-shadow:0 0 0 1px #fff}
+.gal-badge{position:absolute;right:8px;bottom:8px;z-index:2;font-size:12px;font-weight:600;line-height:1;color:#fff;background:rgba(0,0,0,.62);border-radius:999px;padding:5px 8px}
+@media (hover:none){.gal-seta{display:none}}
+@media (prefers-reduced-motion:reduce){.gal-trilho{scroll-behavior:auto}}

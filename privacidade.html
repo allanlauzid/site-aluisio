@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Política de Privacidade - Aluisio Gondim</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Política de Privacidade do site de Aluisio Gondim: livro de visitas, cookies e medição de acessos, em linguagem simples.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="img/app/icone-192.png">
+<style>
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url('fontes/eb-garamond-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:600;font-display:swap;src:url('fontes/eb-garamond-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:700;font-display:swap;src:url('fontes/eb-garamond-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:600;font-display:swap;src:url('fontes/eb-garamond-latin-600-italic.woff2') format('woff2')}
+@font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url('fontes/lato-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Lato';font-style:normal;font-weight:700;font-display:swap;src:url('fontes/lato-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:600;font-display:swap;src:url('fontes/baloo-2-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:700;font-display:swap;src:url('fontes/baloo-2-latin-700-normal.woff2') format('woff2')}
+
+  :root {
+    --ink: #0f172a;
+    --ink-soft: #334155;
+    --muted: #64748b;
+    --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+    --bg: #f4f7f9;
+    --surface: #ffffff;
+    --line: #e2e8f0;
+    --accent: #155e75;
+    --accent-soft: #0e4a5e;
+    --accent-bright: #1f8aa8;
+    --accent-tint: color-mix(in srgb, var(--accent) 10%, transparent);
+    --radius: 12px;
+    --panel-radius: 20px;
+    --max-content: 68ch;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-family: 'Lato', Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+  }
+
+  img, picture, video, canvas, svg { display: block; max-width: 100%; }
+
+  a { color: var(--accent-bright); text-decoration-thickness: 1px; text-underline-offset: 2px; transition: color 150ms var(--ease-out); }
+  a:hover { color: var(--ink); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+
+  /* ---- Grain overlay (fixed, decorative) ---- */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---- Hero header (drenched) ---- */
+
+  header.hero {
+    position: relative;
+    background:
+      radial-gradient(900px 500px at 15% -10%, color-mix(in srgb, var(--accent-bright) 35%, transparent), transparent 60%),
+      linear-gradient(160deg, var(--ink) 0%, var(--accent-soft) 55%, var(--accent) 100%);
+    color: white;
+    padding: 56px 24px 96px;
+    overflow: hidden;
+  }
+
+  header.hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 48px;
+    background: var(--bg);
+    clip-path: polygon(0 100%, 100% 100%, 100% 40%, 0 100%);
+  }
+
+  .hero-inner { max-width: 1160px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .brand-mark {
+    display: block;
+    margin: 0 0 60px;
+  }
+  .brand-mark img {
+    width: clamp(180px, 18vw, 280px);
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 0 1px rgba(255,255,255,0.55)) drop-shadow(0 6px 18px rgba(0,0,0,0.35));
+  }
+
+  .brand-name {
+    font-family: 'Baloo 2', 'Lato', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    vertical-align: middle;
+  }
+  .footer-brand img { width: 22px; height: 22px; display: block; flex: none; }
+
+  h1 {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 2rem + 5vw, 5.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: white;
+    margin: 0 0 22px;
+    white-space: nowrap;
+    max-width: none;
+  }
+  h1 em { font-style: italic; font-weight: 600; color: #d7f4ff; }
+
+  .hero-sub {
+    max-width: 52ch;
+    margin: 0 0 32px;
+    color: rgba(255,255,255,0.82);
+    font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.4rem);
+  }
+
+  .updated {
+    color: white;
+    font-size: 0.95rem;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* ---- Layout shell ---- */
+
+  .shell {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* ---- TOC panel: dark, detached ---- */
+
+  nav.toc {
+    position: sticky;
+    top: 28px;
+    align-self: start;
+    margin-top: -56px;
+    border-radius: var(--panel-radius);
+    background: linear-gradient(165deg, var(--ink) 0%, var(--accent-soft) 130%);
+    padding: 22px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+    z-index: 2;
+  }
+
+  nav.toc .toc-title {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.6);
+    margin: 0 0 14px;
+    font-weight: 700;
+    padding: 0 8px;
+  }
+
+  nav.toc .toc-body { display: grid; grid-template-columns: auto 1fr; gap: 4px; }
+
+  nav.toc .progress-track {
+    position: relative;
+    margin-left: 8px;
+    width: 3px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    overflow: hidden;
+  }
+  nav.toc .progress-fill {
+    position: absolute; top: 0; left: 0; width: 100%; height: 0%;
+    background: var(--accent-bright);
+    box-shadow: 0 0 12px var(--accent-bright);
+    border-radius: inherit;
+    transition: height 120ms linear;
+  }
+
+  nav.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+
+  nav.toc a {
+    display: flex; align-items: baseline; gap: 8px;
+    border-radius: 10px;
+    padding: 9px 10px;
+    color: rgba(255,255,255,0.78);
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+  }
+  nav.toc a .num { font-variant-numeric: tabular-nums; font-size: 0.75rem; color: rgba(255,255,255,0.45); min-width: 1.1em; }
+  nav.toc a:hover { color: white; background: rgba(255,255,255,0.08); }
+  nav.toc a:active { background: rgba(255,255,255,0.16); transition-duration: 80ms; }
+  nav.toc a.active { color: white; font-weight: 700; background: color-mix(in srgb, var(--accent-bright) 30%, transparent); }
+  nav.toc a.active .num { color: var(--accent-bright); }
+
+  details.toc-mobile { display: none; }
+
+  /* ---- Main content ---- */
+
+  main { max-width: var(--max-content); padding: 64px 0 96px; position: relative; }
+
+  .sections { position: relative; }
+
+  .sections::before {
+    content: "";
+    position: absolute;
+    left: 47px;
+    top: 0;
+    bottom: 40px;
+    width: 3px;
+    background: linear-gradient(var(--accent) 0%, color-mix(in srgb, var(--accent) 15%, transparent) 100%);
+    border-radius: 999px;
+  }
+
+  .intro { font-size: 1.05rem; color: var(--ink-soft); margin: 0 0 40px; }
+
+  section.card {
+    position: relative;
+    margin-bottom: 40px;
+    padding: 32px 32px 32px 84px;
+    border: 2px solid var(--accent);
+    border-radius: var(--panel-radius);
+    background: var(--surface);
+    box-shadow:
+      0 0 0 8px color-mix(in srgb, var(--accent) 6%, transparent),
+      0 18px 40px rgba(15, 23, 42, 0.09);
+    overflow: hidden;
+  }
+
+  section.card .ghost-num {
+    position: absolute;
+    right: -6px;
+    top: -34px;
+    font-family: 'EB Garamond', serif;
+    font-weight: 700;
+    font-size: 9rem;
+    line-height: 1;
+    color: color-mix(in srgb, var(--accent) 7%, transparent);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  section.card .index {
+    position: absolute;
+    left: 28px;
+    top: 32px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(160deg, var(--accent-bright), var(--accent-soft));
+    color: white;
+    font-family: 'EB Garamond', serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  h2 {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin: 0 0 14px;
+    position: relative;
+  }
+
+  section.card p, section.card li { max-width: var(--max-content); position: relative; }
+  section.card p { margin: 0 0 14px; }
+  section.card p:last-child { margin-bottom: 0; }
+
+  ul.plain { margin: 0; padding-left: 20px; position: relative; }
+  ul.plain li { margin-bottom: 8px; }
+  ul.plain li:last-child { margin-bottom: 0; }
+
+  strong { color: var(--ink); }
+
+  .contact-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+    padding: 12px 18px;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-box.copyable {
+    font-family: inherit;
+    color: var(--accent-soft);
+    cursor: pointer;
+    transition: background-color 150ms var(--ease-out), transform 120ms var(--ease-out), border-color 150ms var(--ease-out);
+  }
+  .contact-box.copyable svg { flex: none; color: var(--accent); }
+  .contact-box.copyable:hover { background: color-mix(in srgb, var(--accent) 8%, var(--bg)); border-color: var(--accent-bright); }
+  .contact-box.copyable:active { transform: scale(0.98); transition-duration: 80ms; }
+  .contact-box.copyable.copied { border-color: #16a34a; }
+  .contact-box.copyable.copied svg { color: #16a34a; }
+
+  /* ---- Toast ---- */
+
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    transform: translate(-50%, 16px);
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: white;
+    font-size: 0.9rem;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+  }
+  #toast.visible { opacity: 1; transform: translate(-50%, 0); }
+  #toast svg { color: #4ade80; flex: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #toast { transition: opacity 150ms linear; }
+  }
+
+  footer.site-footer {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ---- Back to top: bigger, with progress ring ---- */
+
+  #back-to-top-wrap {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 64px;
+    height: 64px;
+    z-index: 70;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms var(--ease-out);
+  }
+  #back-to-top-wrap.visible { opacity: 1; pointer-events: auto; }
+
+  #back-to-top-wrap svg.ring { position: absolute; inset: 0; transform: rotate(-90deg); }
+  #back-to-top-wrap .ring-bg { fill: none; stroke: var(--line); stroke-width: 4; }
+  #back-to-top-wrap .ring-fg {
+    fill: none; stroke: var(--accent-bright); stroke-width: 4; stroke-linecap: round;
+    stroke-dasharray: 176; stroke-dashoffset: 176;
+    transition: stroke-dashoffset 120ms linear;
+  }
+
+  #back-to-top {
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+    color: var(--accent-soft);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 120ms var(--ease-out), box-shadow 200ms var(--ease-out);
+  }
+  #back-to-top:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.2); }
+  #back-to-top:active { transform: scale(0.92); transition-duration: 80ms; }
+
+  @media (prefers-reduced-transparency: reduce) {
+    #back-to-top { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; border-color: var(--line); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    #back-to-top-wrap, #back-to-top { transition: none; }
+    section.reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+    .progress-fill, .ring-fg { transition: none; }
+  }
+
+  @media (min-width: 601px) {
+    section.reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+      filter: blur(6px);
+      transition: opacity 650ms var(--ease-out), transform 650ms var(--ease-out), filter 650ms var(--ease-out);
+    }
+    section.reveal.in-view { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; gap: 0; }
+    nav.toc.desktop { display: none; }
+    .sections::before { left: 34px; }
+
+    details.toc-mobile {
+      display: block;
+      margin: -40px 0 28px;
+      position: relative;
+      z-index: 2;
+      border-radius: var(--panel-radius);
+      background: linear-gradient(165deg, var(--ink) 0%, var(--accent-soft) 130%);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25);
+      padding: 4px 18px;
+      color: white;
+    }
+    details.toc-mobile summary {
+      cursor: pointer;
+      padding: 14px 0;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: white;
+    }
+    details.toc-mobile ol { list-style: none; margin: 0; padding: 0 0 14px; display: flex; flex-direction: column; gap: 2px; }
+    details.toc-mobile a { display: block; padding: 7px 0; color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.92rem; }
+    details.toc-mobile a:hover { color: white; }
+
+    section.card { padding: 26px 20px 26px 68px; }
+    section.card .index { left: 18px; top: 24px; width: 34px; height: 34px; }
+    section.card .ghost-num { font-size: 6rem; top: -20px; }
+  }
+
+  @media (max-width: 600px) {
+    header.hero { padding: 56px 20px 88px; }
+    h1 { font-size: 1.7rem; white-space: normal; }
+    .hero-sub { max-width: none; }
+    .brand-mark { margin-bottom: 20px; }
+  }
+
+/* ---- estilo "documentação" (mesmo da página /#/docs do Aluisia): selo, busca, tópicos ---- */
+:root { --danger: #b91c1c; }
+header.hero.compacto { padding: 40px 24px 88px; }
+.brand-linha { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 0 0 40px; }
+.assinatura { width: clamp(150px, 15vw, 210px); height: auto; filter: drop-shadow(0 0 1px rgba(255,255,255,0.55)) drop-shadow(0 6px 18px rgba(0,0,0,0.35)); }
+#intro-tinta path { fill: #fff; }
+.pill { color: white; font-size: 0.92rem; margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 7px 15px; border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; background: rgba(255,255,255,0.08); }
+header.hero.compacto h1 { font-size: clamp(2.2rem, 1.8rem + 3vw, 3.8rem); margin-bottom: 14px; white-space: normal; }
+header.hero.compacto .hero-sub { margin-bottom: 22px; }
+.doc-busca { max-width: 620px; margin-top: 6px; }
+.busca { position: relative; }
+.busca svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+input.entrada, textarea.entrada { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); padding: 11px 14px; }
+.busca input.entrada { padding-left: 46px; border-radius: 999px; background: rgba(255,255,255,0.96); border-color: transparent; font-size: 1.05rem; padding-top: 13px; padding-bottom: 13px; box-shadow: 0 16px 36px rgba(2,6,23,0.3); }
+input.entrada:focus { outline: none; border-color: var(--accent-bright); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-bright) 15%, transparent); }
+.resumo-busca { margin-top: 10px; font-size: 0.9rem; color: rgba(255,255,255,0.8); min-height: 1.5em; }
+mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2px; }
+.sections > section.card { margin-bottom: 28px; }
+section.card.escondido, details.topico.escondido { display: none; }
+details.topico { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin-bottom: 10px; position: relative; transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out); }
+details.topico[open] { border-color: var(--accent); box-shadow: 0 8px 22px rgba(15,23,42,0.07); }
+details.topico summary { list-style: none; cursor: pointer; padding: 14px 48px 14px 16px; font-weight: 700; color: var(--ink); position: relative; line-height: 1.45; }
+details.topico summary::-webkit-details-marker { display: none; }
+details.topico summary::after { content: ""; position: absolute; right: 16px; top: 50%; width: 10px; height: 10px; border-right: 2.5px solid var(--accent); border-bottom: 2.5px solid var(--accent); transform: translateY(-70%) rotate(45deg); transition: transform 200ms var(--ease-out); }
+details.topico[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+details.topico summary:hover { color: var(--accent-soft); }
+details.topico .topico-corpo { padding: 0 18px 16px; }
+details.topico .topico-corpo p, details.topico .topico-corpo li { max-width: var(--max-content); }
+details.topico .topico-corpo p:last-child { margin-bottom: 0; }
+.link-topico { font-size: 0.8rem; }
+.tabela-rolagem { overflow-x: auto; margin: 4px 0 14px; border: 1px solid var(--line); border-radius: var(--radius); }
+table.dados { border-collapse: collapse; width: 100%; font-size: 0.88rem; min-width: 560px; }
+table.dados th, table.dados td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+table.dados th { background: var(--bg); color: var(--ink); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+table.dados tr:last-child td { border-bottom: 0; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.86em; background: var(--bg); padding: 1px 6px; border-radius: 6px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 2px solid transparent; font: 700 0.95rem/1.2 'Lato', sans-serif; text-decoration: none; cursor: pointer; transition: transform 120ms var(--ease-out), background-color 150ms, color 150ms; }
+.btn:active { transform: scale(0.97); }
+.btn-primario { background: linear-gradient(160deg, var(--accent-bright), var(--accent-soft)); color: white; box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 40%, transparent); }
+.btn-primario:hover { color: white; }
+.btn-linha { background: var(--surface); color: var(--accent-soft); border-color: var(--accent); }
+.btn-linha:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--ink); }
+.btn-perigo { background: var(--surface); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 50%, transparent); }
+.btn-perigo:hover { background: #fef2f2; color: var(--danger); }
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; }
+.estado { margin: 10px 0 0; padding: 10px 14px; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); font-size: 0.95rem; }
+.codigo { display: inline-block; margin-top: 4px; }
+.voltar-site { color: rgba(255,255,255,0.9); text-decoration: none; font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; }
+.voltar-site:hover { background: rgba(255,255,255,0.1); color: white; }
+.shell > main { min-width: 0; }
+nav.toc a .num { white-space: nowrap; flex: none; }
+.sem-resultado { padding: 28px 8px; color: var(--muted); }
+@media (max-width: 600px) { .brand-linha { margin-bottom: 24px; } }
+</style>
+</head>
+<body>
+
+<header class="hero compacto">
+  <div class="hero-inner">
+    <div class="brand-linha">
+      <svg class="assinatura" viewBox="32 30 1152 824" role="img" aria-label="Assinatura de Aluisio Gondim"><defs><g id="intro-tinta"><path d="m 792.59,51.68 c 5.15,-4.17 11.55,-7.3 18.3,-7.12 7.56,0.14 14.49,4.73 18.7,10.83 4.21,6.18 6.08,13.56 7.71,20.76 3.47,15.98 1.91,32.5 -1.14,48.4 -3.85,20.18 -9.29,40.04 -16.37,59.33 -13.58,37.91 -30.39,74.65 -50.22,109.71 -18.48,31.61 -37.85,63.13 -63.07,89.9 -6.57,6.21 -13.52,12.44 -21.98,15.93 -4.09,1.55 -9.1,2.28 -13.04,0.01 -2.44,-1.6 -2.11,-4.84 -2.32,-7.36 2.22,1.09 4.39,2.38 6.84,2.89 3.69,-0.67 6.91,-2.84 9.97,-4.9 11.49,-8.38 21.34,-18.85 29.76,-30.26 12.55,-16.97 25.64,-33.63 36.12,-52.01 19.31,-33.1 36.37,-67.53 51.08,-102.92 7.72,-18.94 14.88,-38.15 20.13,-57.93 5.53,-20.47 10.36,-41.71 8.29,-63.04 -1.14,-9.91 -2.91,-20.68 -9.99,-28.24 -4.47,-4.93 -12.04,-5.75 -17.9,-3.01 -9.67,4.3 -16.2,13.09 -22.34,21.34 -20.34,29.78 -35.01,62.92 -49.23,95.92 -7.13,19.36 -13.53,38.98 -20.74,58.31 -6.64,19.68 -13.23,39.39 -19.98,59.04 -7.84,22.96 -14.37,46.33 -20.9,69.68 -4.9,18.93 -9.19,38.53 -7.04,58.19 0.73,5.79 3.78,11.91 9.57,14.01 5.56,2.16 11.3,-0.66 16.39,-2.82 13.83,-6.66 26.75,-15.57 36.99,-27.1 9.26,-10.56 18.07,-21.56 25.65,-33.41 10.93,-17.18 19.09,-35.94 26.03,-55.04 5.33,-12.77 3.5,-27.51 10,-39.9 1.43,-3.49 7.72,-3.09 7.79,0.99 0.36,15.04 -6.52,29.14 -6.91,44.11 -0.18,11.04 0.73,22.06 1.6,33.06 0.39,2.76 0.19,6.06 2.43,8.12 3.32,3.2 7.77,4.86 11.25,7.89 8.49,6.47 13.78,15.92 19.43,24.75 5.9,-9.58 9.26,-20.48 15.37,-29.95 3.06,-5.13 7.84,-10.09 14.2,-10.34 4.67,-0.45 8.64,2.78 11.13,6.42 5.58,8.53 7.51,19.01 7.23,29.08 0.08,4.67 -1.08,9.42 0.08,14.03 4.01,-2.8 6.8,-6.88 9.82,-10.64 6.56,-8.4 12.65,-17.41 21.16,-24 2.54,-1.87 6.08,-3.76 9.18,-2.01 3.7,2.12 4.15,6.85 4.42,10.66 0.27,15.39 -6.02,29.86 -7.88,44.96 -0.63,5.16 4.36,8.37 8.42,10.25 4.53,1.94 9.13,-1.45 11.81,-4.9 5.13,-7.01 8.27,-15.63 8.34,-24.36 0.11,-10.04 0.54,-20.24 3.37,-29.93 0.4,-2.55 4.02,-3.91 5.36,-1.28 1.81,5.21 -0.59,10.84 0.99,16.14 3.67,-5.66 5.79,-12.2 9.74,-17.69 2.17,-3.09 5.94,-5.25 9.8,-4.6 3.26,0.48 5.69,2.89 8.07,4.97 2.09,-15.43 3.01,-30.98 4.58,-46.47 1.31,-15.12 3.21,-30.19 4.53,-45.31 0.65,-7.35 0.23,-14.95 2.62,-22.02 0.98,-3.01 6.02,-4.48 7.39,-0.94 1.73,4.82 1.37,10.09 1.63,15.13 0.16,17.67 0.7,35.35 0.07,53.02 -0.16,18.42 -1.34,36.9 -4.92,55 -2.18,10.75 -4.55,21.47 -7.37,32.07 -0.89,4.16 -2.31,9.61 1.52,12.76 5.87,4.82 14.96,5.99 21.54,1.91 6.06,-3.66 9.86,-9.95 12.9,-16.14 5.57,-11.68 4.82,-24.95 5.2,-37.54 0.27,-3.08 0.13,-6.69 2.36,-9.1 1.79,-1.61 4.47,-0.02 4.88,2.1 1.2,4.54 0.69,9.29 1.03,13.94 0.11,10.61 1.33,21.23 0.15,31.83 -1.06,9.09 0.84,18.14 1.25,27.2 0.02,1.98 -0.12,4.86 -2.42,5.51 -2.35,1.13 -4.9,-0.57 -5.83,-2.73 -2.29,-4.85 -2.07,-10.38 -2.99,-15.56 -4.91,3.81 -9.4,8.46 -15.41,10.53 -8.36,3.1 -18.45,2.48 -25.75,-2.9 -1.68,-1.04 -3.72,-3.05 -5.69,-1.43 -4.42,2.84 -6.38,8.16 -10.65,11.23 -4.42,4.1 -11.82,3.75 -16.19,-0.25 -3.65,-2.91 -5.29,-7.4 -7.93,-11.08 -1.15,-1.88 -3.66,-1.06 -4.73,0.44 -3.7,4.4 -7.88,9.13 -13.78,10.34 -5.01,0.56 -9.87,-1.49 -14.2,-3.78 -5.42,-3.1 -10.35,-8.77 -9.68,-15.39 0.64,-6.9 3.64,-13.27 5.24,-19.96 2.04,-8.28 4.26,-16.68 3.94,-25.28 -4.72,1.66 -8.01,5.59 -11.19,9.23 -9.37,11.27 -16.89,24.62 -29.46,32.78 -1.74,1.08 -4.37,2.85 -6.02,0.68 -2.47,-3.27 -1.42,-7.75 -0.42,-11.38 3.5,-11.08 4.68,-23.2 1.4,-34.49 -1.19,-3.8 -2.69,-7.72 -5.6,-10.56 -1.49,-1.46 -3.95,-1.87 -5.71,-0.68 -2.89,1.83 -4.66,4.89 -6.49,7.69 -5.99,9.83 -9.86,20.73 -15,30.98 -1.71,3.05 -1.52,6.62 -1.56,9.99 0.26,16.51 -3.41,33.03 -9.95,48.15 -0.95,4.07 -6.49,3.47 -7.73,-0.01 -1.76,-4.94 -0.64,-10.32 0.16,-15.34 2.11,-11.97 9.33,-23.25 7.15,-35.76 -2.49,-11.12 -7.89,-21.82 -16.24,-29.69 -1.76,-1.48 -3.8,-3.52 -6.3,-2.93 -0.61,2.54 -0.06,5.15 0.16,7.71 2.5,22.15 4.67,44.35 8.2,66.38 5.42,37.57 13.87,74.67 17.92,112.45 3.95,33.97 6.58,68.25 4.42,102.45 -0.99,15.88 -1.7,31.81 -4.07,47.56 -2.37,16 -4.8,32.09 -9.61,47.57 -3.37,11.2 -8.14,21.96 -13.93,32.11 -5.06,9.05 -11.27,17.68 -19.44,24.17 -9.3,7.36 -19.38,13.67 -29.62,19.61 -7.64,4.75 -16.21,8.66 -25.36,8.71 -12.02,-0.58 -23.8,-6.31 -31.39,-15.71 -9.63,-11.35 -13.8,-26.07 -16.74,-40.37 -5.99,-32.59 -2.66,-65.87 0.93,-98.53 4.47,-37.93 11.91,-75.41 18.9,-112.93 5.17,-27.04 11.4,-53.86 17.49,-80.7 4.13,-17.99 9.54,-35.66 15.65,-53.07 7.9,-21.96 16.69,-43.83 29.33,-63.54 5.62,-9.2 14.73,-15.66 24.5,-19.85 -0.04,-8.06 -0.76,-16.13 -2.22,-24.06 -9.77,17.25 -17.07,36.05 -29.66,51.56 -11.47,14.33 -23.12,28.99 -38.42,39.44 -9.13,6.14 -18.81,11.94 -29.63,14.47 -9.17,2.29 -19.14,-3.14 -23.04,-11.59 -4.25,-9.09 -4.2,-19.45 -3.6,-29.26 1.87,-25.75 10.06,-50.4 17.39,-74.98 12.56,-40.8 27.16,-80.92 40.82,-121.35 5.86,-16.75 11.35,-33.66 18.43,-49.95 9.4,-21.92 19.04,-43.89 31.87,-64.07 8.43,-12.55 17.08,-25.33 28.92,-34.94 m 190.93,320.69 c 1.87,-9.34 2.85,-18.82 3.87,-28.28 0.47,-6.89 1.23,-13.86 0.16,-20.74 -0.91,16.38 -2.91,32.67 -4.03,49.02 m -205.13,-2.92 c -11.67,7.54 -18.94,20.09 -24.75,32.37 -7.97,16.13 -14.26,33.01 -20.03,50.03 -7.31,19.9 -12.41,40.51 -17.51,61.06 -5.8,24.58 -11,49.3 -15.34,74.17 -3.12,17.98 -6.9,35.84 -9.79,53.86 -3.38,20.26 -5.98,40.65 -8.06,61.09 -2.07,18.36 -3.16,36.86 -2.53,55.34 0.46,16.7 3.8,33.22 8.99,49.06 4.85,14.73 18.77,26.86 34.61,27.27 10.44,-0.34 20.69,-3.77 29.65,-9.06 10.44,-6.64 19.6,-15.25 27.1,-25.08 15.63,-18.43 23.13,-42.16 27.82,-65.49 12.3,-60.17 11.66,-122.36 3.61,-183.05 -2.53,-20.5 -6.62,-40.75 -10.08,-61.1 -4.44,-23.5 -9.1,-46.99 -11.8,-70.77 -2.1,-15.54 -3.38,-31.2 -5.94,-46.67 -0.16,-3.03 -3.37,-4.87 -5.95,-3.03 m 177.27,16.44 c -2.69,6.28 -5.53,12.5 -7.82,18.94 -1.51,4.38 -0.82,9.1 0,13.55 1,4.37 2.47,8.92 5.69,12.19 1.73,1.92 5.34,2.03 6.7,-0.39 3.16,-4.59 4.93,-9.97 6.72,-15.2 1.69,-4.53 0.25,-9.35 0.09,-14 -0.94,-10.01 -0.47,-20.18 -2.49,-30.06 -4.11,4.22 -6.52,9.67 -8.89,14.97 z"/> <path d="m 203.48,113.44 c 2.73,-1.99 5.65,1.11 6.51,3.6 5.73,15 8.81,30.95 9.7,46.96 1.23,17.06 0.56,34.17 0.88,51.26 0.79,20.31 0.32,40.65 1.14,60.97 0.04,19.65 0.17,39.33 2.11,58.91 1.49,10.24 3,20.48 4.7,30.69 2.86,15.35 4.96,30.83 8.22,46.1 3.53,16.81 6.53,33.94 13.43,49.77 1.57,4.17 5.53,6.55 8.38,9.75 2.51,2.72 5.35,6 9.42,5.88 4.99,-0.3 8.66,-4.22 11.66,-7.82 5.46,-7.18 12.96,-12.83 16.75,-21.22 -9.27,-18.32 -12.71,-38.92 -14.11,-59.22 -1.84,-24.66 1.38,-49.3 4.98,-73.65 3.35,-21.66 7.87,-43.13 13.54,-64.3 5.81,-22.05 12.02,-44.01 17.04,-66.27 1.52,-6.22 2.38,-12.61 4.35,-18.72 0.85,-2.73 2.57,-5.45 5.42,-6.4 6,-1.98 12.54,0.61 16.91,4.83 7.15,6.79 11.49,15.95 14.7,25.14 9.11,27.36 11.36,56.75 8.45,85.35 -1.25,16.18 -3.9,32.25 -8.24,47.89 -3.62,12.68 -6.59,25.59 -11.59,37.83 -5.07,12.61 -9.32,25.56 -15.07,37.9 -5.53,11.74 -10.78,23.64 -16.97,35.05 -2.56,4.85 -6.22,9.08 -8.18,14.24 2.97,6.5 8.91,11.04 15.08,14.3 6.24,3.15 14.54,3.3 19.96,-1.59 7.14,-6.3 13.23,-14.75 13.84,-24.55 0.94,-13.89 1.82,-28.03 6.46,-41.27 0.79,-1.95 1.4,-4.26 3.26,-5.48 2.52,-1.63 5.78,0.78 5.89,3.55 1.15,8.01 0.13,16.13 -1.17,24.06 -1.12,6.04 -1.41,12.25 -3.47,18.08 -2.17,6.95 -5.51,14.4 -3.15,21.73 0.44,2.23 3.17,1.7 4.76,1.18 5.86,-2.27 10.22,-7.33 13.15,-12.75 5.39,-10.34 7.82,-21.85 11.2,-32.91 1.53,-3.69 6.68,-1.1 6.88,2.16 1.77,10.52 4.46,20.87 6.25,31.4 0.83,4.56 1.62,9.3 4.24,13.25 4.53,-1.53 7.37,-5.57 10.02,-9.29 3.94,-5.95 7.41,-12.39 8.83,-19.45 1.55,-6.66 1.65,-13.55 1.45,-20.35 0.09,-1.95 -0.64,-4.77 1.81,-5.56 3.53,-0.44 4.73,3.72 4.97,6.48 1.3,11.93 3.67,23.84 8.11,35.03 1.38,4.15 2.54,8.58 5.79,11.73 5.99,-6.74 8.57,-15.61 12.4,-23.6 3.52,-9.25 8.6,-18.04 10.02,-27.96 1.48,-7.08 0.46,-14.96 4.65,-21.25 1.48,-2.16 4.4,-4.72 7.07,-2.86 3.06,2.24 3.01,6.64 2.76,10.05 -2.12,11.47 -7.81,22.15 -8.58,33.89 0.12,5.45 0.55,11.3 3.66,15.97 2.42,-0.71 4.86,-1.6 6.74,-3.34 7.15,-6.14 11.58,-14.84 14.43,-23.68 2.45,-7.36 1.85,-15.22 2.67,-22.82 0.14,-2.04 2.31,-4.01 4.36,-3.13 2.14,0.61 2.54,3.12 2.69,5.03 0.37,9.66 -0.29,19.36 0.62,29.01 0.66,7.41 1.91,14.78 3.74,22 1.62,4.76 5.2,10.12 2.19,15.1 -1.68,2.97 -5.75,0.68 -6.88,-1.63 -4.02,-9.11 -3.86,-19.31 -6.42,-28.81 -4.94,7.75 -9.92,16.14 -18.29,20.63 -3.1,1.81 -7.26,1.46 -9.92,-0.99 -4.13,-3.44 -5.73,-8.79 -6.99,-13.8 -2.56,4.22 -4.49,8.79 -7.09,13 -3.47,5.66 -7.42,11.11 -9.81,17.36 -1,2.18 -1.73,4.74 -3.82,6.16 -1.94,1 -4.05,-0.47 -5.12,-2.05 -2.06,-3.16 -2.38,-7.05 -4.06,-10.39 -3.2,-6.57 -4.97,-13.69 -7.56,-20.5 -4.1,8.83 -8.04,18.26 -15.68,24.69 -2.89,2.33 -6.63,4.52 -10.48,3.67 -3.53,-0.77 -5.73,-4.07 -6.7,-7.33 -2.77,-9.55 -3.07,-19.66 -6.26,-29.11 -4.21,10.26 -7.42,21.53 -15.64,29.47 -4.48,4.4 -11.07,7.89 -17.44,5.87 -3.54,-1.08 -5.95,-4.06 -7.42,-7.31 -4.19,4.31 -7.92,9.4 -13.46,12.07 -7.96,3.53 -17.25,1.54 -24.59,-2.57 -5.86,-3.22 -10.23,-8.39 -15.37,-12.54 -6.33,7.67 -12.64,15.42 -19.77,22.37 -4.52,4.46 -10.82,8 -17.36,6.88 -4.57,-0.83 -7.35,-4.83 -10.69,-7.63 -2.22,-1.99 -5.47,-2.18 -7.71,-4.09 -2.37,-3.08 -3.15,-7.01 -4.56,-10.55 -7.33,-18.9 -10.52,-39.02 -14.64,-58.78 -2.43,-11.08 -2.34,-22.73 -6.18,-33.47 -4.09,1.13 -6.29,5.19 -10.19,6.66 -8.61,3.38 -17.69,6.1 -27.04,5.69 -5.03,0.13 -10.16,-1.81 -15.09,-0.27 -6.12,17.64 -11.38,35.71 -19.63,52.55 -3.26,7.15 -5.96,14.54 -9.16,21.72 -2.7,6.1 -6.41,11.68 -9.57,17.54 -4.54,8.48 -11.37,15.38 -16.51,23.45 -12.48,17.59 -25.24,35.66 -43.01,48.33 -7.3,5.15 -16.03,11.13 -25.41,8.86 0.25,-1.57 0.07,-3.31 0.98,-4.69 3.92,-1.45 8.18,-1.95 12.34,-1.7 3.47,0.27 6.41,-1.96 9.04,-3.92 11.54,-9.67 24.16,-18.59 32.58,-31.35 7.19,-11.49 15.18,-22.52 21.5,-34.54 3.64,-6.58 6.39,-13.6 9.61,-20.38 6.55,-13.97 13.13,-27.95 18.63,-42.38 4.48,-11.68 9.89,-23.12 12.44,-35.43 -5.58,-2.19 -11.1,-4.65 -16.91,-6.19 -3.31,-0.94 -7.21,-0.41 -10.04,-2.62 0.03,-0.56 0.1,-1.66 0.14,-2.22 3.84,-1.32 8.02,0.43 11.95,0.77 5.59,0.71 11.36,3.62 16.75,3.18 6.31,-23.53 11.76,-47.49 13.19,-71.88 2.94,-23.58 3.64,-47.34 5.57,-71 0.97,-13.97 3.14,-27.81 4.3,-41.76 2.3,-21.11 4.02,-42.42 9.33,-63.04 1.33,-4.51 2.35,-9.77 6.41,-12.68 m 2.21,12.91 c -4.31,10.9 -6.03,22.6 -7.88,34.12 -2.73,18.12 -4.92,36.32 -6.82,54.54 -2.55,34.67 -2.74,69.57 -8.1,103.98 -3.08,15.54 -5.83,31.16 -9.6,46.56 -0.76,3.47 -2.03,6.89 -1.88,10.5 8.23,1.23 16.83,3.06 25.01,0.59 6.01,-1.78 11.99,-3.68 18.17,-4.83 2.04,-0.57 4.36,-0.64 6.09,-1.98 0.54,-1.62 0.13,-3.35 -0.02,-4.99 -3.61,-21.46 -5.52,-43.17 -6.73,-64.89 -0.32,-16.97 0.1,-33.95 -0.08,-50.92 -0.4,-12.91 -0.8,-25.82 -1.36,-38.72 -0.23,-14.78 -0.2,-29.56 -0.72,-44.33 -0.55,-13.32 -1,-27.12 -6.08,-39.63 m 125.58,41.93 c -1.35,1.92 -1.82,4.29 -2.48,6.51 -3.97,16.12 -7.54,32.35 -12.39,48.24 -4.21,14.14 -7.77,28.47 -11,42.86 -2.44,10.65 -5.27,21.2 -7.45,31.9 -4.33,24.54 -8.31,49.26 -8.59,74.24 0.37,17.14 1.8,34.33 5.49,51.1 1.52,5.88 3.34,11.94 7.26,16.7 3.65,-3.8 6.02,-8.55 8.7,-13.03 9.29,-16.97 16.84,-34.84 24.07,-52.76 7.91,-19.44 13.93,-39.59 18.99,-59.94 4.3,-17.4 6.05,-35.29 7.25,-53.14 1.07,-20.01 -1.15,-40.12 -5.76,-59.59 -2.29,-8.85 -5.2,-17.75 -10.52,-25.29 -2.37,-3.24 -5.06,-6.45 -8.69,-8.3 -1.53,-0.73 -3.77,-1.17 -4.88,0.5 z"/> <path d="m 1027.29,282.3 c 2.25,-1.61 5.1,-0.11 6.78,1.63 2.61,2.79 4.52,6.34 5.2,10.11 0.69,2.9 -2.86,4.6 -5.25,4.04 -4.53,-0.97 -9.33,-4.04 -9.91,-9.01 -0.61,-2.69 0.93,-5.39 3.18,-6.77 z"/> <path d="m 506.86,339.15 c -3.41,-2.19 -3.83,-8.5 0.13,-10.3 2.52,-0.56 4.43,1.71 5.73,3.54 2.95,5.04 6.65,9.71 8.44,15.36 -4.87,-2.69 -9.79,-5.33 -14.3,-8.6 z"/> <path d="m 430.8,337.99 c -0.13,-1.87 0.92,-4.62 3.23,-4.29 4.44,1.08 7.97,4.22 11.88,6.43 -1.33,1.13 -3.22,2.04 -3.57,3.92 -0.34,2.7 0.63,5.74 -1.33,8.01 -2,-1.78 -3.66,-3.86 -5.2,-6.03 -1.83,-2.56 -5.05,-4.54 -5.01,-8.04 z"/> <path d="m 1143.48,348.28 c 4.56,-3.45 10.68,-6.46 16.42,-4.16 5.87,2.38 7.92,9.1 9.11,14.77 2.04,12.31 0.86,24.86 -0.5,37.18 -1.65,11.44 -2.01,23.05 -4.2,34.41 -0.64,2.24 -0.95,5.18 -3.3,6.3 -4.1,0.32 -5.39,-4.59 -5.32,-7.81 0.28,-15.07 3.79,-29.89 4.29,-44.95 0.38,-9.8 2.13,-20.42 -2.68,-29.46 -1.25,-2.46 -4.42,-2.2 -6.44,-0.94 -5.64,3.25 -9.92,8.34 -13.91,13.37 -8.47,10.66 -13.11,23.67 -17.27,36.46 -1.49,3.42 -2.21,7.82 -5.63,9.88 -3.67,0.99 -6.26,-3.11 -5.79,-6.35 1.52,-8.76 6.28,-17.03 5.49,-26.13 -0.07,-2.4 -1.87,-5.49 -4.69,-4.3 -5.94,1.99 -9.07,8 -11.44,13.36 -3.72,7.86 -4.49,16.62 -5.54,25.13 -0.39,2.8 -0.87,5.94 -3.1,7.93 -2.14,1.6 -5.31,0.57 -6.92,-1.3 -1.38,-1.57 -0.79,-3.77 -0.79,-5.63 1.57,-18.01 -0.12,-36.46 -5.96,-53.62 -0.13,-1.83 -2.61,-1.75 -3.08,-0.15 -3.76,5.81 -5.64,12.56 -8.03,18.99 -4.58,13.38 -8.88,26.85 -13.68,40.15 -0.96,2.55 -1.88,5.17 -3.5,7.4 -1.72,0.1 -3.15,-1.07 -3.21,-2.8 -0.62,-7.22 1.72,-14.25 4.09,-20.97 6.21,-17.53 12.46,-35.07 19.93,-52.1 1.34,-3.31 4.82,-6.72 8.66,-5.3 3.92,1.46 5.45,5.77 6.66,9.41 2.83,8.51 3.21,17.82 7.53,25.81 4.9,-6.56 9.24,-15.43 18.21,-16.8 5.52,-1.2 10.03,2.87 13.1,6.91 6.58,-8.68 12.8,-17.93 21.49,-24.69 z"/> <path d="m 540.48,386.56 c 3.85,-6.56 13.14,-12.37 20.31,-7.36 3.5,2.84 4.93,7.38 5.86,11.64 1.86,9.66 1.1,19.61 -0.19,29.3 -1.62,10.63 -3.75,21.29 -7.69,31.33 -2.16,4.8 -4.51,10.08 -9.19,12.92 -3.8,2.25 -8.27,-0.13 -10.75,-3.21 -4,-4.98 -6.25,-11.03 -9.11,-16.67 -5.07,-9.97 -9.69,-20.41 -11.08,-31.6 -0.38,-4.28 0.15,-8.96 2.67,-12.55 1.68,-1.56 3.69,0.3 3.99,2.09 1.33,5.28 1.23,10.82 2.5,16.12 3.8,-10.8 6.39,-22.26 12.68,-32.01 m 5.76,5.72 c -6.67,10.12 -8.33,22.38 -12.19,33.65 -2.02,5.6 -0.33,11.72 2.15,16.88 2.69,5.29 5.34,10.81 9.86,14.81 3.52,-3.09 5,-7.66 6.39,-11.97 2.37,-7.91 4.17,-15.99 5.87,-24.07 2.04,-10.3 3.73,-21.21 0.48,-31.45 -0.69,-2.15 -2,-5.06 -4.74,-4.71 -3.48,0.96 -5.8,4.06 -7.82,6.86 z"/></g></defs><use href="#intro-tinta"/></svg>
+      <p class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V5l8-3z"></path><path d="M9 12l2 2 4-4"></path></svg>Última atualização: 4 de novembro de 2026 &middot; versão v1</p>
+      <a class="voltar-site" href="./">&larr; Voltar ao site</a>
+    </div>
+    <h1>Política de <em>Privacidade</em></h1>
+    <p class="hero-sub">Como o site de Aluisio Gondim trata as informações de quem o visita: o livro de visitas, os cookies e a medição de acessos.</p>
+    <div class="doc-busca"><div class="busca"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+      <input class="entrada" type="search" id="busca" placeholder="Ex.: cookie, WhatsApp, apagar, 12 meses" aria-label="Procurar nesta política" autocomplete="off"></div>
+      <p class="resumo-busca" id="resumo-busca" aria-live="polite"></p></div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="toc desktop" aria-label="Sumário">
+    <p class="toc-title">NESTA PÁGINA</p>
+    <div class="toc-body">
+      <div class="progress-track"><div class="progress-fill" id="toc-progress"></div></div>
+      <ol><li><a href="#quem-somos"><span class="num">01</span> Quem somos</a></li><li><a href="#dados"><span class="num">02</span> Quais dados coletamos</a></li><li><a href="#uso"><span class="num">03</span> Como usamos os dados</a></li><li><a href="#compartilhamento"><span class="num">04</span> Compartilhamento de dados</a></li><li><a href="#seguranca"><span class="num">05</span> Armazenamento e segurança</a></li><li><a href="#retencao"><span class="num">06</span> Retenção dos dados</a></li><li><a href="#direitos"><span class="num">07</span> Direitos do usuário</a></li><li><a href="#contato"><span class="num">08</span> Contato</a></li><li><a href="#alteracoes"><span class="num">09</span> Alterações nesta política</a></li></ol>
+    </div>
+  </nav>
+
+  <main>
+    <details class="toc-mobile">
+      <summary>Sumário desta página</summary>
+      <ol><li><a href="#quem-somos">01 &middot; Quem somos</a></li><li><a href="#dados">02 &middot; Quais dados coletamos</a></li><li><a href="#uso">03 &middot; Como usamos os dados</a></li><li><a href="#compartilhamento">04 &middot; Compartilhamento de dados</a></li><li><a href="#seguranca">05 &middot; Armazenamento e segurança</a></li><li><a href="#retencao">06 &middot; Retenção dos dados</a></li><li><a href="#direitos">07 &middot; Direitos do usuário</a></li><li><a href="#contato">08 &middot; Contato</a></li><li><a href="#alteracoes">09 &middot; Alterações nesta política</a></li></ol>
+    </details>
+
+    <p class="intro">Esta Política de Privacidade explica, em linguagem simples, quais informações o site de Aluisio Gondim (“nós” ou “site”) coleta, para que as usa e como você controla isso. Toque num assunto para abrir, ou procure uma palavra na caixa de busca. Se algo não ficar claro, escreva para o e-mail da seção “Contato”.</p>
+
+    <div class="sections" id="secoes">
+<section id="quem-somos" class="reveal card modulo"><span class="ghost-num" aria-hidden="true">01</span><span class="index" aria-hidden="true">1</span><h2>Quem somos</h2><details class="topico" id="t-responsavel" data-palavras="controlador lgpd responsável" open><summary><span class="t-tit">Quem é o responsável por este site</span></summary><div class="topico-corpo"><p>Este site é um portfólio pessoal, mantido sob responsabilidade de <strong>Aluisio Gondim</strong>. É ele quem decide como os dados descritos nesta página são usados (na linguagem da Lei Geral de Proteção de Dados, a LGPD, Lei nº 13.709/2018, é o “controlador”).</p><p style="margin-top:12px"><a href="#t-responsavel" class="link-topico" data-copiar="responsavel">Copiar link deste assunto</a></p></div></details><details class="topico" id="t-quem-pode" data-palavras="menores crianças adolescentes idade 18 anos responsável autorização"><summary><span class="t-tit">Quem pode usar o site</span></summary><div class="topico-corpo"><p>Qualquer pessoa pode visitar o site. Quem tem menos de 18 anos pode entrar normalmente, <strong>sem se identificar</strong>. Para assinar o livro de visitas é preciso ter 18 anos ou mais, ou ter a autorização de um responsável.</p><p style="margin-top:12px"><a href="#t-quem-pode" class="link-topico" data-copiar="quem-pode">Copiar link deste assunto</a></p></div></details></section>
+<section id="dados" class="reveal card modulo"><span class="ghost-num" aria-hidden="true">02</span><span class="index" aria-hidden="true">2</span><h2>Quais dados coletamos</h2><details class="topico" id="t-livro" data-palavras="livro de visitas nome whatsapp telefone recado assinatura" open><summary><span class="t-tit">Se você assinar o livro de visitas</span></summary><div class="topico-corpo"><p>Coletamos apenas o que você digitar no formulário:</p><ul class="plain"><li><strong>nome e sobrenome</strong> e <strong>WhatsApp</strong> (obrigatórios para assinar);</li><li>um recado, <strong>se você quiser</strong>;</li><li>o registro do seu aceite: a data e a hora do envio e o texto exato com o qual você concordou.</li></ul><p>O livro de visitas <strong>não é ligado</strong> às suas visitas nem ao seu cookie: quem assina e quem navega são registros separados. Você também pode entrar no site <strong>sem se identificar</strong>.</p><p style="margin-top:12px"><a href="#t-livro" class="link-topico" data-copiar="livro">Copiar link deste assunto</a></p></div></details><details class="topico" id="t-medicao" data-palavras="analytics estatísticas ip localização região anônimo medição" open><summary><span class="t-tit">Medição de acessos, mesmo sem cookie</span></summary><div class="topico-corpo"><p>Para saber como o site é usado, contamos as visitas de forma <strong>anônima</strong>, escolhendo ou não o cookie. Registramos:</p><ul class="plain"><li>quais seções, novidades, projetos, livros e cursos foram abertos, o perfil escolhido e os cliques em links (por exemplo, WhatsApp, e-mail, YouTube e downloads);</li><li>o tempo em que o site ficou aberto e visível;</li><li>de onde você veio (o endereço do site anterior, ou os parâmetros <code>utm_</code> do link);</li><li>o tipo de aparelho (celular, tablet ou computador), o navegador, o sistema, a largura da tela e o idioma;</li><li>a <strong>região aproximada</strong> (país, estado e cidade).</li></ul><p><strong>O seu IP não é guardado.</strong> Ele é consultado na hora, numa base de localização que fica no próprio servidor (nada é enviado a terceiros), e logo descartado; só o resultado aproximado fica. Para contar a mesma pessoa uma vez só no dia, usamos um código que muda <strong>todo dia</strong> e não permite reconhecê-la de um dia para o outro.</p><p><small>Localização por IP: base gratuita <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a>, licença CC BY 4.0.</small></p><p style="margin-top:12px"><a href="#t-medicao" class="link-topico" data-copiar="medicao">Copiar link deste assunto</a></p></div></details><details class="topico" id="t-cookie" data-palavras="cookie permitir não permitir aluisio_vid"><summary><span class="t-tit">Se você permitir o cookie</span></summary><div class="topico-corpo"><p>Se você tocar em <strong>Permitir</strong>, guardamos no seu navegador um cookie próprio, com um código aleatório (sem nome, telefone ou qualquer dado seu). Ele vale por <strong>12 meses</strong> e serve para reconhecer quem volta e contar visitantes únicos, ligando suas visitas ao longo do tempo. Se você tocar em <strong>Não permitir</strong>, o cookie não é criado e o site funciona do mesmo jeito.</p><p style="margin-top:12px"><a href="#t-cookie" class="link-topico" data-copiar="cookie">Copiar link deste assunto</a></p></div></details><details class="topico" id="t-armazenamento" data-palavras="tabela cookies localstorage armazenamento sessão cache"><summary><span class="t-tit">Cookies e armazenamento no seu navegador</span></summary><div class="topico-corpo"><p>Esta é a lista completa do que o site guarda no seu aparelho:</p><div class="tabela-rolagem"><table class="dados"><thead><tr><th>Nome</th><th>Tipo</th><th>Para quê</th><th>Duração</th></tr></thead><tbody><tr><td><code>aluisio_vid</code></td><td>Cookie próprio, só se você permitir</td><td>Reconhecer quem volta e contar visitantes únicos</td><td>12 meses</td></tr><tr><td><code>aluisio-escolhas-v1</code></td><td>Armazenamento local (essencial)</td><td>Lembrar suas escolhas na tela de boas-vindas, para não perguntar de novo</td><td>12 meses</td></tr><tr><td><code>intro-vista</code></td><td>Armazenamento de sessão (essencial)</td><td>Não repetir a animação de abertura na mesma visita</td><td>Até fechar a aba</td></tr><tr><td>Cópia do site (cache do aplicativo)</td><td>Armazenamento do navegador (essencial)</td><td>Abrir mais rápido e funcionar com internet fraca</td><td>Até ser atualizada</td></tr><tr><td><code>aluisio_sid</code></td><td>Cookie de sessão (só no painel de quem administra o site)</td><td>Manter o login da equipe</td><td>Até fechar o navegador</td></tr></tbody></table></div><p style="margin-top:12px"><a href="#t-armazenamento" class="link-topico" data-copiar="armazenamento">Copiar link deste assunto</a></p></div></details><details class="topico" id="t-nao-coletamos" data-palavras="religião religioso sensível ip"><summary><span class="t-tit">O que não coletamos</span></summary><div class="topico-corpo"><ul class="plain"><li>Não guardamos o seu <strong>IP</strong>.</li><li>Não usamos Google Analytics, pixels de redes sociais nem cookies de publicidade.</li><li>Não pedimos documentos, dados financeiros nem localização exata.</li><li>Não registramos o que você digita fora do formulário do livro de visitas.</li></ul><p>Os temas que você abre no site, <strong>incluindo os de conteúdo religioso</strong>, são contados como qualquer outro tema, como mostra a lista acima. Se você preferir que isso não fique ligado ao seu cookie, escolha <strong>Não permitir</strong>.</p><p style="margin-top:12px"><a href="#t-nao-coletamos" class="link-topico" data-copiar="nao-coletamos">Copiar link deste assunto</a></p></div></details></section>
+<section id="uso" class="reveal card modulo"><span class="ghost-num" aria-hidden="true">03</span><span class="index" aria-hidden="true">3</span><h2>Como usamos os dados</h2><details class="topico" id="t-finalidades" data-palavras="finalidade uso contato parcerias" open><summary><span class="t-tit">Para que usamos</span></summary><div class="topico-corpo"><ul class="plain"><li><strong>Livro de visitas:</strong> entrar em contato com você, pelo WhatsApp informado, sobre o seu recado (parcerias, aulas, palestras, consultorias e outros assuntos profissionais).</li><li><strong>Estatísticas:</strong> entender quais conteúdos interessam, de onde vêm as visitas e como melhorar o site. Os relatórios mostram números agrupados, não pessoas.</li></ul><p style="margin-top:12px"><a href="#t-finalidades" class="link-topico" data-copiar="finalidades">Copiar link deste assunto</a></p></div></details><details class="topico" id="t-bases" data-palavras="lgpd consentimento legítimo interesse base legal"><summary><span class="t-tit">Bases legais (por que a lei permite)</span></summary><div class="topico-corpo"><ul class="plain"><li><strong>Consentimento</strong> (LGPD, art. 7º, I) para o livro de visitas e para o cookie. Você consente ao clicar em <strong>Enviar</strong> e em <strong>Permitir</strong>, e pode retirar o consentimento quando quiser (veja “Suas escolhas”).</li><li><strong>Legítimo interesse</strong> (LGPD, art. 7º, IX) para a medição anônima de acessos, que não identifica ninguém e não usa cookie.</li></ul><p style="margin-top:12px"><a href="#t-bases" class="link-topico" data-copiar="bases">Copiar link deste assunto</a></p></div></details><details class="topico" id="t-nao-fazemos" data-palavras="venda spam publicidade decisões automatizadas"><summary><span class="t-tit">O que não fazemos</span></summary><div class="topico-corpo"><ul class="plain"><li>Não vendemos nem alugamos dados.</li><li>Não enviamos propaganda em massa nem adicionamos você a listas sem o seu pedido.</li><li>Não tomamos decisões automáticas sobre você a partir dos seus dados.</li></ul><p style="margin-top:12px"><a href="#t-nao-fazemos" class="link-topico" data-copiar="nao-fazemos">Copiar link deste assunto</a></p></div></details></section>
+<section id="compartilhamento" class="reveal card modulo"><span class="ghost-num" aria-hidden="true">04</span><span class="index" aria-hidden="true">4</span><h2>Compartilhamento de dados</h2><details class="topico" id="t-com-quem" data-palavras="terceiros compartilhar hospedagem autoridades" open><summary><span class="t-tit">Com quem compartilhamos</span></summary><div class="topico-corpo"><p><strong>Com ninguém, para fins de marketing.</strong> Os dados ficam no banco de dados do site, na infraestrutura de hospedagem que o mantém no ar e que só os processa para isso. Não usamos rastreadores de terceiros para medir acessos nem para publicidade, e as fontes de letra do site ficam no próprio servidor. Podemos informar dados a autoridades quando a lei exigir.</p><p style="margin-top:12px"><a href="#t-com-quem" class="link-topico" data-copiar="com-quem">Copiar link deste assunto</a></p></div></details><details class="topico" id="t-youtube" data-palavras="youtube vídeo terceiros google embed"><summary><span class="t-tit">Vídeos do YouTube</span></summary><div class="topico-corpo"><p>Alguns vídeos do site são exibidos pelo YouTube (no modo de privacidade aprimorado, <code>youtube-nocookie.com</code>). O vídeo só é carregado <strong>quando você abre</strong> aquele conteúdo; a partir daí o YouTube pode receber informações do seu aparelho, como o IP, e passa a seguir a política de privacidade dele.</p><p style="margin-top:12px"><a href="#t-youtube" class="link-topico" data-copiar="youtube">Copiar link deste assunto</a></p></div></details><details class="topico" id="t-links" data-palavras="links externos whatsapp"><summary><span class="t-tit">Links para outros sites</span></summary><div class="topico-corpo"><p>Ao tocar em links para WhatsApp, YouTube, e-mail ou outros endereços, você sai deste site e passa a seguir as regras de privacidade do destino.</p><p style="margin-top:12px"><a href="#t-links" class="link-topico" data-copiar="links">Copiar link deste assunto</a></p></div></details></section>
+<section id="seguranca" class="reveal card modulo"><span class="ghost-num" aria-hidden="true">05</span><span class="index" aria-hidden="true">5</span><h2>Armazenamento e segurança</h2><details class="topico" id="t-medidas" data-palavras="segurança painel autenticador https acesso restrito" open><summary><span class="t-tit">Como protegemos</span></summary><div class="topico-corpo"><ul class="plain"><li>O painel que edita o site e lê o livro de visitas só abre com um <strong>código de 6 dígitos gerado em celular cadastrado</strong> (ou senha de reserva), em conexão segura (https).</li><li>O acesso aos recados e às estatísticas é restrito às pessoas autorizadas.</li><li>Apagamos os dados automaticamente quando vence o prazo (veja “Retenção”).</li></ul><p style="margin-top:12px"><a href="#t-medidas" class="link-topico" data-copiar="medidas">Copiar link deste assunto</a></p></div></details><details class="topico" id="t-incidente" data-palavras="incidente vazamento anpd"><summary><span class="t-tit">Se algo der errado</span></summary><div class="topico-corpo"><p>Se houver um incidente de segurança que possa causar risco ou dano relevante, avisaremos as pessoas afetadas e a Autoridade Nacional de Proteção de Dados (ANPD), como a lei determina.</p><p style="margin-top:12px"><a href="#t-incidente" class="link-topico" data-copiar="incidente">Copiar link deste assunto</a></p></div></details></section>
+<section id="retencao" class="reveal card modulo"><span class="ghost-num" aria-hidden="true">06</span><span class="index" aria-hidden="true">6</span><h2>Retenção dos dados</h2><details class="topico" id="t-prazo" data-palavras="retenção prazo 12 meses apagar" open><summary><span class="t-tit">Por quanto tempo guardamos</span></summary><div class="topico-corpo"><ul class="plain"><li><strong>Livro de visitas</strong> (nome, WhatsApp, recado e registro do aceite): <strong>12 meses</strong>.</li><li><strong>Visitas e estatísticas</strong>, incluindo o código do cookie: <strong>12 meses</strong>.</li><li><strong>Registro da sua escolha de cookies:</strong> 12 meses.</li><li>O cookie <code>aluisio_vid</code> e a escolha lembrada no navegador também duram 12 meses; depois, a tela de boas-vindas volta a perguntar.</li></ul><p>Passado o prazo, os dados são apagados automaticamente, a menos que a lei exija guardá-los por mais tempo. Você pode pedir a exclusão antes disso, a qualquer momento.</p><p style="margin-top:12px"><a href="#t-prazo" class="link-topico" data-copiar="prazo">Copiar link deste assunto</a></p></div></details></section>
+<section id="direitos" class="reveal card modulo"><span class="ghost-num" aria-hidden="true">07</span><span class="index" aria-hidden="true">7</span><h2>Direitos do usuário</h2><details class="topico" id="t-seus-direitos" data-palavras="direitos lgpd acesso correção exclusão portabilidade revogar anpd" open><summary><span class="t-tit">O que você pode pedir</span></summary><div class="topico-corpo"><p>A LGPD garante, entre outros, o direito de:</p><ul class="plain"><li>confirmar se tratamos seus dados e <strong>acessá-los</strong>;</li><li><strong>corrigir</strong> dados incompletos ou errados;</li><li><strong>apagar</strong> dados ou pedir o bloqueio dos que forem excessivos;</li><li>pedir a <strong>portabilidade</strong> dos seus dados;</li><li><strong>retirar o consentimento</strong> quando quiser, sem custo;</li><li>saber com quem os dados são compartilhados e se pode recusar o consentimento.</li></ul><p>Respondemos em até <strong>15 dias</strong>. Você também pode reclamar à ANPD (gov.br/anpd).</p><p style="margin-top:12px"><a href="#t-seus-direitos" class="link-topico" data-copiar="seus-direitos">Copiar link deste assunto</a></p></div></details><details class="topico" id="t-escolhas" data-palavras="escolhas cookie revogar consentimento apagar tela boas-vindas" open><summary><span class="t-tit">Suas escolhas (agora)</span></summary><div class="topico-corpo"><p>Aqui você muda o que decidiu na tela de boas-vindas, sem depender de ninguém:</p><div class="acoes"><button type="button" class="btn btn-primario" id="ck-permitir">Permitir cookie</button><button type="button" class="btn btn-linha" id="ck-negar">Não permitir cookie</button></div><div class="acoes"><button type="button" class="btn btn-linha" id="ck-apagar">Apagar os dados do cookie deste navegador</button><button type="button" class="btn btn-linha" id="ck-refazer">Ver a tela de boas-vindas de novo</button></div><p class="estado" id="estado-escolhas" role="status">Verificando suas escolhas…</p><p style="margin-top:12px"><a href="#t-escolhas" class="link-topico" data-copiar="escolhas">Copiar link deste assunto</a></p></div></details><details class="topico" id="t-apagar" data-palavras="excluir apagar meus dados email pedido"><summary><span class="t-tit">Apagar meus dados do livro de visitas</span></summary><div class="topico-corpo"><p>Os dados do livro de visitas só existem no painel do site, então a exclusão é pedida por e-mail. Toque no botão: abrimos uma mensagem já preenchida, e você só confere e envia.</p><div class="acoes"><a class="btn btn-perigo" id="pedir-exclusao" href="mailto:aluisiogondim.academico@gmail.com">Pedir exclusão por e-mail</a></div><p class="estado" id="codigo-visitante" hidden></p><p style="margin-top:12px"><a href="#t-apagar" class="link-topico" data-copiar="apagar">Copiar link deste assunto</a></p></div></details><details class="topico" id="t-menores" data-palavras="menores crianças adolescentes responsável"><summary><span class="t-tit">Crianças e adolescentes</span></summary><div class="topico-corpo"><p>Quem tem menos de 18 anos pode navegar sem se identificar. O livro de visitas exige 18 anos ou mais, ou a autorização de um responsável, que também pode pedir a exclusão dos dados pelo e-mail abaixo.</p><p style="margin-top:12px"><a href="#t-menores" class="link-topico" data-copiar="menores">Copiar link deste assunto</a></p></div></details></section>
+<section id="contato" class="reveal card modulo"><span class="ghost-num" aria-hidden="true">08</span><span class="index" aria-hidden="true">8</span><h2>Contato</h2><details class="topico" id="t-email" data-palavras="contato email dúvidas" open><summary><span class="t-tit">Fale com a gente</span></summary><div class="topico-corpo"><p>Para dúvidas sobre esta Política ou sobre o tratamento dos seus dados, escreva para:</p><button type="button" class="contact-box copyable" id="copy-email" aria-label="Copiar endereço de e-mail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><strong>aluisiogondim.academico@gmail.com</strong></button><p style="margin-top:12px"><a href="#t-email" class="link-topico" data-copiar="email">Copiar link deste assunto</a></p></div></details></section>
+<section id="alteracoes" class="reveal card modulo"><span class="ghost-num" aria-hidden="true">09</span><span class="index" aria-hidden="true">9</span><h2>Alterações nesta política</h2><details class="topico" id="t-mudancas" data-palavras="alterações versão histórico" open><summary><span class="t-tit">Quando esta política muda</span></summary><div class="topico-corpo"><p>Esta política pode ser atualizada. A data da última atualização está no topo da página. Se mudarmos algo que afete as suas escolhas (por exemplo, os textos da tela de boas-vindas), a tela volta a aparecer para você decidir de novo.</p><div class="tabela-rolagem"><table class="dados"><thead><tr><th>Versão</th><th>Data</th><th>O que mudou</th></tr></thead><tbody><tr><td>v1</td><td>04/11/2026</td><td>Primeira versão: livro de visitas, escolha de cookies e medição de acessos.</td></tr><tr><td>v2</td><td>05/11/2026</td><td>Cookies e livro de visitas passam a ser perguntados em sequência; o aceite do livro agora é feito no botão “Assinar livro e entrar”.</td></tr></tbody></table></div><p style="margin-top:12px"><a href="#t-mudancas" class="link-topico" data-copiar="mudancas">Copiar link deste assunto</a></p></div></details></section>
+    </div>
+    <p class="sem-resultado" id="sem-resultado" hidden>Nada encontrado. Tente outra palavra.</p>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <span class="footer-brand"><span class="brand-name" style="color: var(--ink);">Site de Aluisio Gondim</span></span> &middot; Política de Privacidade v2
+</footer>
+
+<div id="toast" role="status" aria-live="polite">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+  <span id="toast-text">Copiado!</span>
+</div>
+
+<div id="back-to-top-wrap">
+  <svg class="ring" width="64" height="64" viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="28"></circle><circle class="ring-fg" id="ring-fg" cx="32" cy="32" r="28"></circle></svg>
+  <button id="back-to-top" aria-label="Voltar ao topo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button>
+</div>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var EMAIL = 'aluisiogondim.academico@gmail.com', CHAVE = 'aluisio-escolhas-v1';
+
+  // ---- progresso do sumário + botão de voltar ao topo ----
+  var wrap = $('#back-to-top-wrap'), ringFg = $('#ring-fg'), fill = $('#toc-progress'), CIRC = 2 * Math.PI * 28;
+  function atualizar() {
+    var d = document.documentElement, rol = d.scrollHeight - d.clientHeight, pct = rol > 0 ? Math.min(100, Math.max(0, d.scrollTop / rol * 100)) : 0;
+    if (fill) fill.style.height = pct + '%';
+    if (ringFg) ringFg.style.strokeDashoffset = CIRC - CIRC * pct / 100;
+    wrap.classList.toggle('visible', window.scrollY > 480);
+  }
+  window.addEventListener('scroll', atualizar, { passive: true }); atualizar();
+  $('#back-to-top').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // ---- aviso rápido ----
+  var toast = $('#toast'), toastTexto = $('#toast-text'), tt = null;
+  function aviso(m) { toastTexto.textContent = m; toast.classList.add('visible'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('visible'); }, 2400); }
+  function copiar(texto, ok) {
+    var falha = function () { aviso('Não consegui copiar: ' + texto); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(texto).then(function () { aviso(ok); }, falha); return; }
+    var t = document.createElement('textarea'); t.value = texto; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); aviso(ok); } catch (e) { falha(); } document.body.removeChild(t);
+  }
+  var cb = $('#copy-email');
+  if (cb) cb.addEventListener('click', function () { copiar(EMAIL, 'E-mail copiado!'); cb.classList.add('copied'); setTimeout(function () { cb.classList.remove('copied'); }, 1500); });
+  $$('[data-copiar]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', '#t-' + a.getAttribute('data-copiar')); copiar(location.href, 'Link copiado.'); }); });
+
+  // ---- abrir o tópico do endereço (#t-...) e rolar suave ----
+  function abrirDoEndereco() {
+    var h = location.hash.slice(1); if (!h) return;
+    var el = document.getElementById(h); if (!el) return;
+    if (el.tagName === 'DETAILS') el.open = true;
+    var sec = el.closest ? el.closest('section') : null; if (sec) sec.classList.add('in-view');
+    setTimeout(function () { window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }, 80);
+  }
+  window.addEventListener('hashchange', abrirDoEndereco); abrirDoEndereco();
+
+  // ---- busca (mesmo comportamento da documentação do Aluisia) ----
+  function sem(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  var topicos = $$('details.topico').map(function (el) { return { el: el, tit: $('.t-tit', el), titulo: $('.t-tit', el).textContent, busca: sem($('.t-tit', el).textContent + ' ' + (el.getAttribute('data-palavras') || '') + ' ' + el.textContent), abertoAntes: el.open }; });
+  function esc(t) { return t.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function marcar(texto, termos) {
+    var base = sem(texto), marcas = [];
+    termos.forEach(function (t) { var i = base.indexOf(t); while (i >= 0) { marcas.push([i, i + t.length]); i = base.indexOf(t, i + t.length); } });
+    if (!marcas.length) return esc(texto);
+    marcas.sort(function (a, b) { return a[0] - b[0]; });
+    var out = '', pos = 0;
+    marcas.forEach(function (m) { if (m[0] < pos) return; out += esc(texto.slice(pos, m[0])) + '<mark>' + esc(texto.slice(m[0], m[1])) + '</mark>'; pos = m[1]; });
+    return out + esc(texto.slice(pos));
+  }
+  $('#busca').addEventListener('input', function () {
+    var termos = sem(this.value).split(/\s+/).filter(function (x) { return x.length > 1; }), n = 0;
+    topicos.forEach(function (t) {
+      if (!termos.length) { t.el.classList.remove('escondido'); t.el.open = t.abertoAntes; t.tit.textContent = t.titulo; return; }
+      var ok = termos.every(function (x) { return t.busca.indexOf(x) >= 0; });
+      t.el.classList.toggle('escondido', !ok); t.el.open = ok; t.tit.innerHTML = ok ? marcar(t.titulo, termos) : esc(t.titulo); if (ok) n++;
+    });
+    $$('section.modulo').forEach(function (s) { s.classList.toggle('escondido', !$$('details.topico:not(.escondido)', s).length); s.classList.add('in-view'); });
+    $('#resumo-busca').textContent = termos.length ? (n ? n + ' assunto(s) encontrados' : 'Nada encontrado. Tente outra palavra.') : '';
+    $('#sem-resultado').hidden = !(termos.length && !n);
+  });
+
+  // ---- entrada suave dos cartões ----
+  var secs = $$('section.reveal');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window && window.innerWidth > 600) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } }); }, { threshold: 0.08 });
+    secs.forEach(function (s) { io.observe(s); });
+  } else secs.forEach(function (s) { s.classList.add('in-view'); });
+
+  // ---- sumário: item ativo ----
+  var links = $$('nav.toc a');
+  function ativo() {
+    var atual = null;
+    $$('section.modulo').forEach(function (s) { if (s.getBoundingClientRect().top < window.innerHeight * 0.35 && !s.classList.contains('escondido')) atual = s.id; });
+    links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + atual); });
+  }
+  window.addEventListener('scroll', ativo, { passive: true }); ativo();
+
+  // ---- suas escolhas ----
+  function cookie(nome) { var m = document.cookie.match(new RegExp('(?:^|; )' + nome + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+  function escolhaAtual() { try { return JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch (e) { return null; } }
+  function pintar() {
+    var c = cookie('aluisio_vid'), e = escolhaAtual(), est = $('#estado-escolhas'), cod = $('#codigo-visitante'), mail = $('#pedir-exclusao');
+    if (est) est.textContent = c ? 'Cookie: permitido neste navegador.' : (e && e.ck === 'e' ? 'Cookie: não permitido (só medição anônima).' : 'Cookie: nenhum neste navegador.');
+    var corpo = 'Olá! Quero apagar os meus dados do livro de visitas do site.\n\nNome: \nWhatsApp: ' + (c ? '\n\nCódigo do visitante (para apagar também as visitas ligadas ao cookie): ' + c : '') + '\n';
+    if (mail) mail.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Pedido de exclusão de dados - site') + '&body=' + encodeURIComponent(corpo);
+    if (cod) { cod.hidden = !c; if (c) cod.innerHTML = 'Seu código de visitante (vai junto na mensagem): <code class="codigo">' + c + '</code>'; }
+  }
+  function chamar(acao, corpo) {
+    return fetch('api/p.php?a=' + acao, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo || {}) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false }; });
+  }
+  function gravarCk(v) { var e = escolhaAtual() || { v: 1, lv: 'a' }; e.v = 1; e.ck = v; e.ate = Date.now() + 365 * 864e5; if (e.lv !== 's') e.lv = 'a'; try { localStorage.setItem(CHAVE, JSON.stringify(e)); } catch (x) { /* sem armazenamento */ } }
+  $('#ck-permitir').addEventListener('click', function () { chamar('consentir', { escolha: 'p' }).then(function (r) { if (r.ok) { gravarCk('p'); aviso('Cookie permitido.'); } else aviso('Não consegui agora. Tente de novo.'); pintar(); }); });
+  $('#ck-negar').addEventListener('click', function () { chamar('consentir', { escolha: 'e' }).then(function (r) { if (r.ok) { gravarCk('e'); aviso('Cookie desligado.'); } else aviso('Não consegui agora. Tente de novo.'); pintar(); }); });
+  $('#ck-apagar').addEventListener('click', function () { chamar('apagar', {}).then(function (r) { if (r.ok) { gravarCk('e'); aviso(r.apagados ? 'Dados do cookie apagados.' : 'Cookie removido.'); } else aviso('Não consegui agora. Tente de novo.'); pintar(); }); });
+  $('#ck-refazer').addEventListener('click', function () { try { localStorage.removeItem(CHAVE); sessionStorage.removeItem('intro-vista'); } catch (e) { /* ignora */ } location.href = './'; });
+  pintar();
+})();
+</script>
+</body>
+</html>

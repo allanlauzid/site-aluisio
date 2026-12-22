@@ -1,0 +1,38 @@
+/* Feed de Novidades: filtros. Recolhidos = botão branco redondo com ícone azul; abertos = faixa preta de 1 linha (04/11). Trava embaixo da tela ao rolar */
+:root{--filtro-h:60px;--filtro-margem:max(24px,4.5vw);--filtro-base:42px;   /* base: acima da aba da barra (30 px) quando a barra se esconde ao rolar */
+  --filtro-larg:calc(var(--vw-util,100vw) - 2 * var(--filtro-margem));--funil-fechado:calc(var(--filtro-h) - 4px);--funil-aberto:calc(var(--filtro-h) - 16px)}
+.feed-nov{padding-bottom:0}
+.feed-fim{flex:none;height:60vh}
+.filtros.filtros-nov{position:sticky;top:calc(100vh - var(--filtro-h) - var(--filtro-base));top:calc(100dvh - var(--filtro-h) - var(--filtro-base));z-index:3;
+  display:flex;flex-wrap:nowrap;align-items:center;gap:10px;height:var(--filtro-h);box-sizing:border-box;
+  width:var(--filtro-h);margin-left:calc(50% + var(--filtro-larg) / 2 - var(--filtro-h));padding:2px;border-radius:999px;background:transparent;box-shadow:none;
+  transition:width .4s cubic-bezier(.65,0,.35,1),margin-left .4s cubic-bezier(.65,0,.35,1),padding .4s cubic-bezier(.65,0,.35,1),border-radius .4s,background-color .25s,box-shadow .3s}
+.filtros.filtros-nov.aberta{width:var(--filtro-larg);margin-left:calc(50% - var(--filtro-larg) / 2);padding:8px 10px 8px 8px;border-radius:20px;background:#111418;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.filtros-funil{position:relative;flex:none;width:var(--funil-fechado);height:var(--funil-fechado);display:grid;place-items:center;padding:0;border:none;border-radius:50%;background:#FFFFFF;color:#1FA3D6;cursor:pointer;
+  box-shadow:0 10px 26px rgba(0,0,0,.28);transition:width .4s cubic-bezier(.65,0,.35,1),height .4s cubic-bezier(.65,0,.35,1),box-shadow .3s,transform .15s}
+.filtros-funil:hover{background:#F1F8FC}
+.filtros-funil:active{transform:scale(.93)}
+.aberta .filtros-funil{width:var(--funil-aberto);height:var(--funil-aberto);box-shadow:none}
+.filtros-funil.marcado::after,.filtros-mais.marcado::after{content:"";position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:#3FB8E6;border:2px solid #FFFFFF}
+.filtros-linha{flex:1 1 auto;min-width:0;height:40px;overflow:hidden;display:flex;flex-wrap:wrap;gap:8px}
+.filtros-nov:not(.aberta) .filtros-linha,.filtros-nov:not(.aberta) .filtros-mais{opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .2s}
+.aberta .filtros-linha,.aberta .filtros-mais{opacity:1;transition:opacity .28s .18s}
+.filtros-nov .chip{flex:none;background:transparent;color:#E8ECF0;border-color:rgba(255,255,255,.24)}
+.filtros-nov .chip:hover{border-color:rgba(255,255,255,.55)}
+.filtros-nov .chip.on{background:#3FB8E6;border-color:#3FB8E6;color:#062B3A;font-weight:500}
+.filtros-nov .chip:focus-visible,.filtros-funil:focus-visible,.filtros-mais:focus-visible{outline:2px solid #3FB8E6;outline-offset:2px}
+.filtros-mais{position:relative;flex:none;width:40px;height:40px;display:grid;place-items:center;padding:0;border:none;border-radius:50%;background:#FFFFFF;color:#111418;cursor:pointer;transition:transform .15s,background-color .15s}
+.filtros-mais[hidden]{display:none}
+.filtros-mais:hover{background:#EEF2F5}
+.filtros-mais:active{transform:scale(.92)}
+.filtros-mais[aria-expanded="true"]{background:#3FB8E6;transform:rotate(45deg)}
+/* Todas as opções: abre para cima da faixa (a faixa fica embaixo da tela) */
+.filtros-painel{position:absolute;right:0;bottom:calc(100% + 10px);width:min(560px,100%);max-height:50vh;overflow:auto;display:flex;flex-wrap:wrap;gap:8px;padding:14px;border-radius:18px;background:#111418;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:filtros-sobe .22s ease}
+.filtros-painel[hidden]{display:none}
+@keyframes filtros-sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+  :root{--filtro-h:56px;--filtro-margem:16px}
+  .filtros.filtros-nov.aberta{padding:8px 8px 8px 8px;gap:8px;border-radius:18px}
+  .filtros-nov .chip{min-height:40px;font-size:13.5px;padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){.filtros.filtros-nov,.filtros-funil,.filtros-painel{transition:none;animation:none}}
