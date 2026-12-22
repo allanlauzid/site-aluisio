@@ -11,13 +11,15 @@
   opacity:0;transform:translateY(14px);transition:opacity 420ms ease,transform 520ms cubic-bezier(.2,.8,.2,1)}
 .chegou .livro{opacity:1;transform:none}
 .livro:hover .livro-lombada{transform:translateY(-6px)}
-.livro-lombada{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 0;border:1.6px solid #DCD8D0;border-radius:4px 4px 2px 2px;background:#FFFFFF;
+.livro-lombada{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 0;border:1.6px solid #DCD8D0;border-radius:4px 4px 2px 2px;background:#FFFFFF;
   box-shadow:inset -6px 0 10px rgba(28,36,48,.05),2px 0 6px rgba(28,36,48,.06);transition:transform 200ms ease}
-.livro-faixa{width:70%;height:5px;border-radius:2px;background:#9FD8EE;flex:none}
+.livro-faixa{width:70%;height:4px;border-radius:2px;background:#9FD8EE;flex:none}
 .livro.tom1 .livro-faixa{background:#DCD8D0}
 .livro.tom2 .livro-faixa{background:#3FB8E6}
 .livro.tom3 .livro-faixa{background:#E3F5FC;outline:1px solid #9FD8EE}
-.livro-tit{flex:1 1 0;min-height:0;overflow:hidden;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;line-height:1.15;font-weight:500;color:var(--tinta);text-align:center;padding:6px 0;text-overflow:ellipsis}
+/* 22/12: letra maior e mais escura; o tamanho exato e a largura do livro são ajustados ao título em js/app/acervo.js (ajustarLombadas) */
+.livro-tit{flex:1 1 0;min-height:0;width:100%;overflow:hidden;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;line-height:1.12;font-weight:600;letter-spacing:.01em;color:#10202C;text-align:center;padding:4px 0}
+.livro-tit>span{max-height:100%}
 .livro:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
 
 /* Livro fora da estante (3D) */

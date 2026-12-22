@@ -316,6 +316,19 @@ const PAINEL = (() => {
     pintar();
   }
 
+  // ---------------- tecla Esc: fecha o que estiver aberto, um passo por vez ----------------
+  // lista de arquivos ou campo do YouTube → ajuste de posição → editor (igual a Cancelar) → menu do celular → Início do painel
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing || e.repeat || ocupado) return;
+    if (!H.classList.contains('modo-admin') || !raiz || !raiz.classList.contains('adm-painel') || e.target.tagName === 'SELECT') return;
+    e.preventDefault();
+    const m = main(), solto = $('.adm-escolha', m) || $('.adm-gal-yt', m); if (solto) { solto.remove(); return; }
+    const pos = $('.adm-posicao:not([hidden]) [data-pos-pronto]', m); if (pos) { pos.click(); return; }
+    if (raiz.classList.contains('menu-aberto')) { menuMovel(false); return; }
+    const cancela = $('form [data-cancela]', m); if (cancela) { cancela.click(); return; }
+    if (secao !== 'inicio') ir('inicio');
+  });
+
   // ---------------- editor de item ----------------
   const SEM_ROTULO = { bool: 1 };
   function campoHTML(c, v, ctx) {
@@ -333,6 +346,7 @@ const PAINEL = (() => {
       case 'linkobj': return '<div class="adm-f"' + dado + '><span class="adm-f-tit">' + esc(c.r) + '</span><div class="adm-dupla"><input type="text" data-p="rotulo" placeholder="Texto do botão (ex.: Abrir no Lattes)" maxlength="80" value="' + esc(v && v.rotulo) + '" aria-label="Texto do botão"><input type="url" data-p="url" placeholder="https://" value="' + esc(v && v.url) + '" aria-label="Endereço do link"></div></div>';
       case 'youtube': return '<div class="adm-f"' + dado + '>' + rot + '<input id="' + id + '" type="text" placeholder="Cole o link do vídeo do YouTube" value="' + esc(v ? 'https://youtu.be/' + v : '') + '"><small class="adm-dica">No YouTube, publique como <strong>não listado</strong> e cole o link aqui.</small></div>';
       case 'imagem': case 'arquivo': case 'audio': case 'videoarq': return midiaHTML(c, v, dado);
+      case 'posicao': return posicaoHTML(c, v, dado);
       case 'galeria': return '<div class="adm-f adm-gal"' + dado + '><span class="adm-f-tit">' + esc(c.r) + '</span><ul class="adm-gal-lista">' + (Array.isArray(v) ? v : []).map(galItemHTML).join('') + '</ul>' +
         '<div class="adm-acoes"><label class="adm-btn azul adm-envia">+ Imagens<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden></label><button type="button" class="adm-btn" data-gal-yt>+ Vídeo do YouTube</button></div>' +
         '<div class="adm-prog" hidden><i></i></div><p class="adm-msg" role="alert"></p><small class="adm-dica">Dá para escolher várias imagens de uma vez. Elas são convertidas para WEBP e reduzidas ao enviar (o arquivo original não fica guardado). Para vídeo, publique no YouTube como <strong>não listado</strong> e cole o link.</small></div>';
@@ -358,7 +372,91 @@ const PAINEL = (() => {
       '<div class="adm-midia-atual"></div><div class="adm-acoes">' + (tipo === 'video' ? '<a class="adm-btn azul" href="https://studio.youtube.com" target="_blank" rel="noopener">Enviar vídeo no YouTube</a>' : '<label class="adm-btn azul adm-envia">Enviar arquivo<input type="file" accept="' + aceita + '" hidden></label>') + '<button type="button" class="adm-btn" data-biblio>Escolher já enviado</button><button type="button" class="adm-btn" data-limpa>Tirar</button></div>' +
       '<div class="adm-prog" hidden><i></i></div><p class="adm-msg" role="alert"></p>' + (tipo === 'video' ? '<small class="adm-dica">Vídeos não são guardados aqui (pesam muito). <strong>Publique no YouTube como não listado</strong> e cole o link no campo de link.</small>' : '') + '</div>';
   }
-  function pintarMidia(el) {
+  // ---------------- ajustar posição da foto (o que aparece quando o cartão corta) ----------------
+  // Guarda "x y" em %, como o object-position do CSS. A foto original não muda.
+  function posicaoHTML(c, v, dado) {
+    const q = (cls, leg) => '<figure class="adm-pos-fig ' + cls + '"><div class="adm-pos-q" tabindex="0" role="group" aria-label="' + leg + ': arraste a foto ou use as setas do teclado"><img alt="" draggable="false"></div><figcaption>' + leg + '</figcaption></figure>';
+    return '<div class="adm-f adm-posicao"' + dado + ' data-de="' + esc(c.de) + '" data-valor="' + esc(v) + '" hidden><span class="adm-f-tit">Ajustar posição da foto</span>' +
+      '<small class="adm-dica adm-pos-dica">Arraste a foto para escolher a parte que aparece. No teclado, use as setas.</small>' +
+      '<div class="adm-pos-quadros">' + q('no-feed', 'No feed') + q('no-leque', 'No leque de destaques') + '</div>' +
+      '<small class="adm-dica">A página do post mostra a foto inteira. A mudança só vai para o site quando você clicar em <strong>Publicar</strong>.</small>' +
+      '<p class="adm-pos-estado" role="status"></p>' +
+      '<div class="adm-acoes"><button type="button" class="adm-btn" data-pos-centro>Centralizar</button><button type="button" class="adm-btn azul" data-pos-pronto>Pronto</button></div></div>';
+  }
+  function ligarPosicao(el, ctx) {
+    const midia = $$(':scope > .adm-midia', el.parentNode).find((x) => x.dataset.campo === el.dataset.de); if (!midia) return;
+    const quadros = $$('.adm-pos-q', el), estado = $('.adm-pos-estado', el), limite = (n) => Math.max(0, Math.min(100, n));
+    let foto = midia.dataset.valor || '', x = 50, y = 50;
+    const botao = document.createElement('button');
+    botao.type = 'button'; botao.className = 'adm-btn'; botao.textContent = 'Ajustar posição'; botao.setAttribute('aria-expanded', 'false');
+    $('[data-limpa]', midia).before(botao);
+    const ler = () => { const m = /^(\d{1,3}) (\d{1,3})$/.exec(el.dataset.valor || ''); x = m ? limite(+m[1]) : 50; y = m ? limite(+m[2]) : 50; };
+    // quantos pixels da foto ficam escondidos em cada direção, neste quadro
+    const sobra = (q) => {
+      const i = $('img', q), w = q.clientWidth, h = q.clientHeight; if (!i.naturalWidth || !w) return { x: 0, y: 0 };
+      const e = Math.max(w / i.naturalWidth, h / i.naturalHeight), s = { x: i.naturalWidth * e - w, y: i.naturalHeight * e - h };
+      return { x: s.x < 1 ? 0 : s.x, y: s.y < 1 ? 0 : s.y };
+    };
+    const pintar = () => {
+      quadros.forEach((q) => { $('img', q).style.objectPosition = x + '% ' + y + '%'; });
+      const mini = $('.adm-miniatura', midia); if (mini) mini.style.objectPosition = x + '% ' + y + '%';
+    };
+    const contar = () => {
+      if (el.hidden || !$('img', quadros[0]).naturalWidth) return;
+      const s = quadros.map(sobra);
+      quadros.forEach((q, i) => q.classList.toggle('fixo', !s[i].x && !s[i].y));
+      const temX = s.some((k) => k.x), temY = s.some((k) => k.y);
+      estado.textContent = !temX && !temY ? 'Esta foto já aparece inteira: não há o que ajustar.'
+        : 'Posição: ' + [temX ? Math.round(x) + '% na horizontal' : '', temY ? Math.round(y) + '% na vertical' : ''].filter(Boolean).join(', ') + '.';
+    };
+    const gravar = () => {
+      const v = Math.round(x) + ' ' + Math.round(y), novo = v === '50 50' ? '' : v;
+      if (novo !== (el.dataset.valor || '')) { el.dataset.valor = novo; ctx.sujo(); }
+      contar();
+    };
+    const abrir = (sim) => {
+      el.hidden = !sim; botao.setAttribute('aria-expanded', String(sim));
+      if (!sim) return;
+      quadros.forEach((q) => { const i = $('img', q), u = URLM(foto); if (i.getAttribute('src') !== u) i.src = u; });
+      pintar(); contar();
+    };
+    quadros.forEach((q) => {
+      const i = $('img', q); let ini = null;
+      i.addEventListener('load', () => { pintar(); contar(); });
+      i.addEventListener('error', () => { estado.textContent = 'Não consegui abrir esta foto.'; });
+      q.addEventListener('pointerdown', (e) => {
+        if (e.button) return; const s = sobra(q); if (!s.x && !s.y) return;
+        ini = { px: e.clientX, py: e.clientY, x: x, y: y, s: s }; q.setPointerCapture(e.pointerId); q.classList.add('arrasta'); q.focus({ preventScroll: true }); e.preventDefault();
+      });
+      q.addEventListener('pointermove', (e) => {
+        if (!ini) return;
+        if (ini.s.x) x = limite(ini.x - (e.clientX - ini.px) / ini.s.x * 100);
+        if (ini.s.y) y = limite(ini.y - (e.clientY - ini.py) / ini.s.y * 100);
+        pintar();
+      });
+      const solta = () => { if (!ini) return; ini = null; q.classList.remove('arrasta'); gravar(); };
+      q.addEventListener('pointerup', solta); q.addEventListener('pointercancel', solta); q.addEventListener('lostpointercapture', solta);
+      q.addEventListener('keydown', (e) => {
+        const d = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!d) return;
+        e.preventDefault(); const s = sobra(q), passo = e.shiftKey ? 10 : 2;
+        if (d[0] && s.x) x = limite(x + d[0] * passo);
+        if (d[1] && s.y) y = limite(y + d[1] * passo);
+        pintar(); gravar();
+      });
+    });
+    botao.addEventListener('click', () => { abrir(el.hidden); if (!el.hidden) el.scrollIntoView({ block: 'nearest' }); });
+    $('[data-pos-pronto]', el).addEventListener('click', () => { abrir(false); botao.focus(); });
+    $('[data-pos-centro]', el).addEventListener('click', () => { x = 50; y = 50; pintar(); gravar(); });
+    // trocou ou tirou a foto: a posição antiga não vale para a nova
+    midia.addEventListener('midia-pintada', () => {
+      const nova = midia.dataset.valor || ''; botao.hidden = !nova;
+      if (nova !== foto) { foto = nova; el.dataset.valor = ''; ler(); abrir(!!nova && !el.hidden); }
+      pintar();
+    });
+    ler(); botao.hidden = !foto; pintar();
+  }
+  function pintarMidia(el) { desenharMidia(el); el.dispatchEvent(new CustomEvent('midia-pintada')); }
+  function desenharMidia(el) {
     const v = el.dataset.valor, tipo = el.dataset.midia, a = $('.adm-midia-atual', el);
     if (!v) { a.innerHTML = '<small>Nenhum arquivo.</small>'; return; }
     const nome = esc(v.split('/').pop());
@@ -387,6 +485,7 @@ const PAINEL = (() => {
         } catch (er) { msg.textContent = er.message; }
       });
     });
+    $$('.adm-posicao', escopo).forEach((el) => { if (el.dataset.ligado) return; el.dataset.ligado = '1'; ligarPosicao(el, ctx); });
     $$('.adm-gal', escopo).forEach((el) => {
       if (el.dataset.ligado) return; el.dataset.ligado = '1';
       const ul = $('.adm-gal-lista', el), msg = $('.adm-msg', el), prog = $('.adm-prog', el);
@@ -443,7 +542,7 @@ const PAINEL = (() => {
         case 'texto': case 'longo': case 'lista_texto': case 'tags': case 'select': case 'data': case 'link': case 'youtube': o[c.k] = ($('input,textarea,select', el)).value; break;
         case 'bool': o[c.k] = $('input', el).checked; break;
         case 'linkobj': o[c.k] = { rotulo: $('[data-p=rotulo]', el).value, url: $('[data-p=url]', el).value }; break;
-        case 'imagem': case 'arquivo': case 'audio': case 'videoarq': o[c.k] = el.dataset.valor || ''; break;
+        case 'imagem': case 'arquivo': case 'audio': case 'videoarq': case 'posicao': o[c.k] = el.dataset.valor || ''; break;
         case 'galeria': o[c.k] = $$('.adm-gal-item', el).map((li) => li.dataset.v); break;
         case 'aulas': o[c.k] = $$('.adm-rep-item', el).map((r) => ({ t: $('[data-p=t]', r).value, v: $('[data-p=v]', r).value })); break;
         case 'lista': o[c.k] = $$(':scope > [data-rep] > .adm-rep-item', el).map((r) => lerCampos($(':scope > .adm-campos', r), c.sub)); break;

@@ -11,7 +11,7 @@
 .card-img{aspect-ratio:16/9;background:#E8E5DE;display:flex;align-items:center;justify-content:center}
 /* 19/10: foto real da publicação, X vermelho por cima (fotoX) e avisos em tags vermelhas */
 .card-img{position:relative;overflow:hidden}
-.card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.card-img img{width:100%;height:100%;object-fit:cover;object-position:var(--foto-pos,50% 50%);display:block}
 .x-foto{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .x-foto path{fill:none;stroke:#D93025;stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .avisos{display:flex;flex-direction:column;gap:6px}
@@ -39,7 +39,7 @@
 .post{max-width:680px;margin:0 auto;padding:40px 16px 160px;display:flex;flex-direction:column;gap:20px}
 .post h1{margin:0;font-size:36px;line-height:1.15;font-weight:600;letter-spacing:-0.01em}
 .post .card-img{border-radius:16px}
-.post .card-img img{object-fit:contain}
+.post .card-img img{object-fit:contain;object-position:50% 50%}
 .post p{margin:0;font-size:17px;line-height:1.7;color:#2A3240}
 .post .data{margin-left:0}
 [hidden]{display:none !important}

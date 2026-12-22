@@ -569,3 +569,19 @@ div.an-grade .an-bloco.largo{grid-column:1/-1;margin:0}
 @keyframes adm-tut-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.adm-tut-card.visivel,.adm-tut-fundo,.adm-tut-foco{animation:none;transition:none}}
 .adm-tag-oculto{align-self:flex-start;margin-top:4px;font-size:12px;border-radius:999px;padding:3px 9px;white-space:nowrap;border:1px solid #B8C4CC;color:#4A5A64;background:#EEF2F5}
+
+/* 22/12: ajustar posição da foto (mesmas proporções do cartão do feed e da carta do leque) */
+.adm-posicao{border:1.5px solid #A9BBC8;border-radius:14px;padding:14px;background:#F6F9FB}
+.adm-posicao[hidden],.adm-midia .adm-btn[hidden]{display:none}
+.adm-pos-quadros{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;margin:12px 0 4px}
+.adm-pos-fig{margin:0;min-width:0}
+.adm-pos-fig.no-feed{flex:0 1 480px}
+.adm-pos-fig figcaption{margin-top:6px;font-size:13px;color:#3E4D5A}
+.adm-pos-q{position:relative;overflow:hidden;border-radius:12px;background:#E8E5DE;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.adm-pos-fig.no-feed .adm-pos-q{width:100%;aspect-ratio:16/9}
+.adm-pos-fig.no-leque .adm-pos-q{width:150px;height:78px}
+.adm-pos-q.arrasta{cursor:grabbing}
+.adm-pos-q.fixo{cursor:default;touch-action:auto}
+.adm-pos-q:focus-visible{outline:3px solid #0B5F80;outline-offset:3px}
+.adm-pos-q img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.adm-pos-estado{margin:10px 0;font-size:14px;color:#22313D}

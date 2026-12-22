@@ -4,11 +4,16 @@
 // ---------- Imagem e avisos das publicações ----------
 // img: arquivo em img/posts/ (sem img, mostra o desenho de "imagem") · fotoX: X vermelho por cima da foto
 const XFOTO = '<svg class="x-foto" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6L94 94M94 6L6 94"/></svg>';
+// imgPos: "x y" em % — que parte da foto fica visível quando o cartão corta (painel › Ajustar posição). Sem imgPos, fica no centro.
+function posFoto(p) {
+  const m = p.img ? /^(\d{1,3}) (\d{1,3})$/.exec(p.imgPos || '') : null;
+  return m ? ' style="--foto-pos:' + m[1] + '% ' + m[2] + '%"' : '';
+}
 function imagemPost(p) {
   const n = (p.galeria || []).length;
   const capa = p.img ? p.img : (p.galeria || []).find((x) => x.indexOf('yt:') !== 0);
   if (!capa) return ICONES.imagem;
-  return '<img src="' + escHTML(urlMidia(capa)) + '" alt="" loading="lazy" decoding="async">' + (p.fotoX ? XFOTO : '') +
+  return '<img src="' + escHTML(urlMidia(capa)) + '" alt="" loading="lazy" decoding="async"' + posFoto(p) + '>' + (p.fotoX ? XFOTO : '') +
     (n && (p.img ? n : n - 1) > 0 ? '<span class="gal-badge" aria-hidden="true">+' + (p.img ? n : n - 1) + '</span>' : '');
 }
 

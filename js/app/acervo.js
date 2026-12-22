@@ -8,7 +8,7 @@ const Acervo = (() => {
   const PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
   let lista = [];
 
-  const lombadaHTML = (it) => '<span class="livro-lombada"><span class="livro-faixa"></span><span class="livro-tit">' + escHTML(it.titulo) + '</span><span class="livro-faixa baixo"></span></span>';
+  const lombadaHTML = (it) => '<span class="livro-lombada"><span class="livro-faixa"></span><span class="livro-tit"><span>' + escHTML(it.titulo) + '</span></span><span class="livro-faixa baixo"></span></span>';
   const capaHTML = (it, grupo) => '<span class="capa-faixa"></span><span class="capa-grupo">' + escHTML(grupo) + '</span>' +
     '<span class="capa-tit">' + escHTML(it.titulo) + '</span><span class="capa-sub">' + escHTML(it.sub || '') + '</span>' +
     (it.mock ? carimboMock('capa') : '') + '<span class="capa-faixa baixo"></span>';
@@ -35,7 +35,26 @@ const Acervo = (() => {
     camada.querySelectorAll('[data-rolo]').forEach(ligarRolo);
     camada.querySelectorAll('[data-livro]').forEach((b) => b.addEventListener('click', () => abrir(b)));
     ajustarCarimbos(camada);
+    ajustarLombadas(camada);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajustarLombadas(camada));
   }
+
+  // 22/12: título da lombada sempre inteiro e o maior possível. Para cada livro: tenta a letra de 16 a 13 px na largura normal;
+  // se o título não couber, alarga o livro aos poucos (a prateleira rola, então há espaço).
+  function ajustarLombadas(camada) {
+    if (!camada.isConnected) return;
+    camada.querySelectorAll('.livro').forEach((b) => {
+      const caixa = b.querySelector('.livro-tit'), txt = caixa.firstElementChild; if (!caixa.clientHeight) return;
+      if (!b.dataset.larg) b.dataset.larg = parseInt(b.style.getPropertyValue('--larg'), 10);
+      const cabe = () => txt.offsetWidth <= caixa.clientWidth - 4 && txt.scrollHeight <= caixa.clientHeight - 8 && txt.offsetHeight <= caixa.clientHeight - 8;
+      for (let larg = +b.dataset.larg; larg <= 120; larg += 6) {
+        b.style.setProperty('--larg', larg + 'px');
+        for (let px = 16; px >= 13; px--) { caixa.style.fontSize = px + 'px'; if (cabe()) return; }
+      }
+    });
+  }
+  let tLomb = 0;
+  window.addEventListener('resize', () => { clearTimeout(tLomb); tLomb = setTimeout(() => { const c = document.querySelector('.acv-camada'); if (c) ajustarLombadas(c); }, 150); });
 
   // ---------- Livro 3D ----------
   // O livro é uma caixa: capa (largura W) na frente, lombada (largura S) na lateral esquerda.

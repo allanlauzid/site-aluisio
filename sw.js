@@ -1,6 +1,6 @@
 // Service worker do app (PWA). Estratégia "rede primeiro": sempre busca a versão nova do site;
 // sem internet, usa a última cópia guardada. Assim uma atualização do site nunca fica presa no cache.
-const CACHE = 'site-aluisio-v6';
+const CACHE = 'site-aluisio-v7';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest'])).catch(() => {}));

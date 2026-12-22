@@ -1,7 +1,7 @@
 <?php
 // ESQUEMA — as seções do painel, os campos de cada uma e a validação de tudo que entra.
 // Tipos de campo: texto, longo, lista_texto, tags, bool, select, data, numero, link, linkobj, imagem, arquivo, audio,
-//                 youtube, videoarq, galeria (imagens e vídeos do YouTube), aulas, lista (repete subcampos), marcador.
+//                 posicao (enquadramento da foto), youtube, videoarq, galeria (imagens e vídeos do YouTube), aulas, lista (repete subcampos), marcador.
 // Tudo que o painel envia passa por sanear_item() antes de ir para o banco: o servidor nunca confia no navegador.
 
 function lista_figuras() {
@@ -162,6 +162,8 @@ function secoes_def() {
         foreach ($d[$sid]['campos'] as $c) { if ($c['k'] === 'galeria') $tem_gal = true; }
         foreach ($d[$sid]['campos'] as $c) {
             $novos[] = $c;
+            // 22/12: "Ajustar posição" da foto que aparece cortada nos cartões. Para ligar em outra seção, basta incluir o nome dela nesta lista.
+            if ($c['k'] === 'img' && $c['t'] === 'imagem' && in_array($sid, array('novidades'), true)) $novos[] = array('k' => 'imgPos', 't' => 'posicao', 'r' => 'Posição da foto no cartão', 'de' => 'img', 'omitir' => true);
             if (!$tem_gal && $c['k'] === 'img' && $c['t'] === 'imagem') $novos[] = array('k' => 'galeria', 't' => 'galeria', 'r' => 'Mais imagens e vídeos do YouTube (formam um carrossel junto com a foto acima)', 'omitir' => true);
         }
         $d[$sid]['campos'] = $novos;
@@ -229,6 +231,10 @@ function sanear_valor($c, $v, $antigo, &$erros, $rotulo_pai = '') {
             if ($p === false || $p === '' || !arquivo_existe($p)) { $erros[] = '"' . $r . '": arquivo não encontrado. Envie de novo.'; return ''; }
             if ($t === 'videoarq' && !preg_match('/\.(mp4|webm)$/i', $p)) { $erros[] = '"' . $r . '": só mp4 ou webm.'; return ''; }
             return $p;
+        case 'posicao':   // "x y", de 0 a 100 (%). O centro (50 50) é o padrão e não precisa ser gravado.
+            if (!is_string($v) || !preg_match('/^(\d{1,3}) (\d{1,3})$/', trim($v), $m)) return '';
+            $x = min(100, (int)$m[1]) . ' ' . min(100, (int)$m[2]);
+            return $x === '50 50' ? '' : $x;
         case 'galeria':
             if (!is_array($v)) return array();
             $ant = is_array($antigo) ? $antigo : array();
